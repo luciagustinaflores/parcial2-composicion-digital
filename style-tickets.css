@@ -1,0 +1,93 @@
+header { margin-top: 0px !important; }
+
+header img {
+    display: block;
+    width: 100%; height: auto;
+    object-fit: cover;
+}
+
+.tickets-hero { background-color: var(--background-body); }
+
+.tour-eyebrow {
+    font-family: var(--ui-typo);
+    color: var(--h2-color);
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin-bottom: 30px;
+    transform: translateY(-50px)
+}
+
+.tour-page-title {
+    font-family: var(--h1-text-typo);
+    color: var(--h1-color);
+    text-transform: uppercase;
+    font-size: 3rem;
+    line-height: 0.95;
+    letter-spacing: 1px;
+    display: flex;
+    z-index: 5;
+    transform: translateY(-120px);
+}
+
+.upcoming-title { margin-left: 0 !important; } 
+.upcoming-count {
+    font-family: var(--ui-typo);
+    color: #888;
+    font-size: 0.9rem;
+}
+
+.tour-list { border-top: 1px solid rgba(250, 240, 229, 0.15); }
+
+.tour-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 18px;
+    padding: 1.25rem 0;
+    border-bottom: 1px solid rgba(250, 240, 229, 0.15);
+}
+
+/* Bloque de fecha */
+.date-block { width: 56px; flex-shrink: 0; text-align: center; line-height: 1; }
+.date-month   { display: block; font-family: var(--ui-typo); font-weight: 700; font-size: 0.7rem; letter-spacing: 1px; color: #cc1d00; text-transform: uppercase; }
+.date-day     { display: block; font-family: var(--h1-text-typo); font-size: 1rem; color: var(--h1-color); }
+.date-weekday { display: block; font-family: var(--ui-typo); font-size: 0.65rem; letter-spacing: 1px; color: #888; text-transform: uppercase; margin-top: 3px; }
+
+/* Ciudad / venue / teloneros */
+.tour-info  { flex: 1 1 55%; min-width: 0; }
+.tour-city  { font-family: var(--h1-text-typo); font-size: 1.25rem; color: var(--h1-color); text-transform: uppercase; letter-spacing: 0.5px; }
+.tour-venue { font-family: var(--ui-typo); font-size: 0.85rem; color: #999; text-transform: none; letter-spacing: 0; }
+.tour-support { font-family: var(--ui-typo); font-size: 0.8rem; color: #777; margin-top: 4px; }
+
+/* Precio + botón */
+.tour-cta { display: flex; align-items: center; gap: 1rem; margin-left: auto; width: 100%; justify-content: flex-end; }
+.tour-price { font-family: var(--h2-typo); font-size: 1.3rem; color: var(--h1-color); }
+
+.ticket-btn {
+    display: inline-block;
+    background-color: var(--h2-color);
+    color: #fff;
+    font-family: var(--h2-typo);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-decoration: none;
+    padding: 0.5rem 1.5rem;
+    border-radius: 4px;
+    white-space: nowrap;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+.ticket-btn:hover { background-color: #e65220; color: #fff; transform: translateY(-2px); }
+.ticket-btn.sold-out { background-color: #2a2a2a; color: #777; cursor: default; pointer-events: none; }
+
+/* DESKTOP (>=768px): solo agranda / pone todo en una fila */
+@media (min-width: 768px) {
+    .tour-eyebrow {font-size: 1.5rem;}
+    .tour-page-title { font-size: 7rem; }
+    .tour-cta   { width: auto; }
+    .tour-info  { flex: 1 1 auto; }
+    .date-block { width: 64px; }
+    .date-day   { font-size: 1.5rem; }
+    .tour-city  { font-size: 1rem; }
+}
