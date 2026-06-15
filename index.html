@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>LT-MULTIPAGE</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <div class="site-header">
+        <nav id="navbar" class="navbar navbar-expand-lg navbar-dark pt-4 position-relative">
+            <div class="container-fluid px-3 px-md-5 flex-nowrap">
+
+                <a class="navbar-brand m-0" href="index.html" aria-label="Inicio">
+                    <div class="logo-placeholder"><img src="./assets/imagenes/home-icon.svg" alt=""></div>
+                </a>
+
+                <a class="nav-domain text-decoration-none position-absolute start-50 translate-middle-x" href="index.html">
+                    LOUIS-TOMLINSON.COM
+                </a>
+
+                <button class="navbar-toggler border-0 ms-auto" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#menuNavegacion" aria-controls="menuNavegacion" aria-expanded="false"
+                    aria-label="Abrir menú">
+                    <span class="custom-toggler-icon d-flex flex-column gap-1">
+                        <span></span><span></span><span></span>
+                    </span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="menuNavegacion">
+                    <ul class="navbar-nav gap-lg-3 pt-3 pt-lg-0">
+                        <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#musica">Music</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#merch-shop">Merch</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#tour">Tour</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+
+            </div>
+        </nav>
+        <div class="nav-divider mx-auto"></div>
+    </div>
+    <!--  HERO  -->
+    <header id="header"
+        class="hero-header container-fluid d-flex justify-content-center align-items-center pt-2 pb-2 position-relative">
+        <div class="hero-artwork position-relative ratio ratio-1x1 w-100">
+            <video src="./assets/videos/banner-mobile.mp4"
+                class="d-block d-md-none position-absolute top-0 start-0 w-100 h-100 object-fit-contain" autoplay muted
+                loop playsinline></video>
+            <video src="./assets/videos/banner-desktop.mp4"
+                class="d-none d-md-block position-absolute top-0 start-0 w-100 h-100 object-fit-contain" autoplay muted
+                loop playsinline></video>
+            <h1 class="main-title position-absolute top-0 start-0 w-100 h-100 m-0">
+                <span class="title-first">Louis</span>
+                <span class="title-last">Tomlinson</span>
+            </h1>
+        </div>
+    </header>
+
+    <!--  MENSAJE A LAS FANS  -->
+    <section id="intro" class="fan-message-section container-fluid py-4 text-center text-white">
+
+        <div class="fan-collage position-relative mx-auto mb-4" style="max-width: 1000px;">
+            <div class="row g-3 justify-content-center">
+                <div class="col-6">
+                    <div class="photo-container-square position-relative overflow-hidden">
+                        <div class="scribble-overlay position-absolute start-0 top-0">
+                            <img src="./assets/imagenes/tictactoc-drawing.svg" alt="tictactoc tattoo">
+                        </div>
+                        <img src="./assets/imagenes/louis2-mobile.jpg" alt="Louis"
+                            class="d-block d-md-none w-100 h-100 object-fit-cover saturate-filter">
+                        <img src="./assets/imagenes/louis2-desktop.jpg" alt="Louis"
+                            class="d-none d-md-block w-100 h-100 object-fit-cover saturate-filter">
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="photo-container-portrait overflow-hidden">
+                        <img src="./assets/imagenes/louis-mobile.png" alt="Louis cantando"
+                            class="d-block d-md-none w-100 h-100 object-fit-cover saturate-filter">
+                        <img src="./assets/imagenes/louis-desktop.png" alt="Louis cantando"
+                            class="d-none d-md-block w-100 h-100 object-fit-cover saturate-filter">
+                    </div>
+                </div>
+            </div>
+
+            <div class="message-text-container position-absolute start-50 translate-middle-x text-uppercase px-2">
+                <p class="handwritten-msg m-0">How's everyone doing?</p>
+                <p class="handwritten-msg m-0">Just wanna say thank you guys,</p>
+                <p class="handwritten-msg m-0">for all the love, we made it together xoxo</p>
+            </div>
+        </div>
+
+        <div class="social-links-row d-flex justify-content-center align-items-center fs-3">
+            <a href="https://www.instagram.com/louist91/" target="_blank" rel="noopener"
+                class="text-white text-decoration-none" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="https://www.youtube.com/channel/UCBSxVE6JoMg0WXvpm47OS3g" target="_blank" rel="noopener"
+                class="text-white text-decoration-none" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+            <a href="https://www.tiktok.com/@louistomlinson?lang=es-419" target="_blank" rel="noopener"
+                class="text-white text-decoration-none" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+            <a href="https://open.spotify.com/intl-es/artist/57WHJIHrjOE3iAxpihhMnp" target="_blank" rel="noopener"
+                class="text-white text-decoration-none" aria-label="Spotify"><i class="fab fa-spotify"></i></a>
+            <a href="https://www.facebook.com/louis.tomlinson/?locale=es_LA" target="_blank" rel="noopener"
+                class="text-white text-decoration-none" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        </div>
+    </section>
+
+    <!-- MÚSICA (carrusel Bootstrap de discos) -->
+    <section id="musica"
+        class="music-player-section container-fluid py-4 text-center position-relative overflow-hidden">
+        <div class="player-header position-relative mb-4 text-start">
+            <a href="music.html" target="_blank" rel="noopener" class="listen-now-link text-decoration-none d-inline-block">
+                <h2 class="text-uppercase m-0">LISTEN NOW</h2>
+            </a>
+            <img src="./assets/imagenes/stars3-drawing.svg" alt="Estrella" class="doodle doodle-star-top">
+            <img src="./assets/imagenes/crown-drawing.svg" alt="Corona" class="doodle doodle-crown">
+        </div>
+
+        <div id="albumCarousel" class="album-carousel-bs carousel slide mx-auto" data-bs-ride="carousel"
+            data-bs-interval="3500">
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <div class="album-frame mx-auto">
+                        <img src="./assets/imagenes/fitf-mobile.png" alt="Faith in the Future"
+                            class="d-block d-md-none w-100">
+                        <img src="./assets/imagenes/fitf-desktop.png" alt="Faith in the Future"
+                            class="d-none d-md-block w-100">
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <div class="album-frame mx-auto">
+                        <img src="./assets/imagenes/howdidigethere-mobile.png" alt="How Did I Get Here"
+                            class="d-block d-md-none w-100">
+                        <img src="./assets/imagenes/howdidigethere-desktop.png" alt="How Did I Get Here"
+                            class="d-none d-md-block w-100">
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <div class="album-frame mx-auto">
+                        <img src="./assets/imagenes/hdigh-deluxe-mobile.png" alt="How Did I Get Here Deluxe"
+                            class="d-block d-md-none w-100">
+                        <img src="./assets/imagenes/hdigh-deluxe-desktop.png" alt="How Did I Get Here Deluxe"
+                            class="d-none d-md-block w-100">
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <div class="album-frame mx-auto">
+                        <img src="./assets/imagenes/walls-mobile.png" alt="Walls" class="d-block d-md-none w-100">
+                        <img src="./assets/imagenes/walls-desktop.png" alt="Walls" class="d-none d-md-block w-100">
+                    </div>
+                </div>
+            </div>
+
+            <button class="carousel-control-prev" type="button" data-bs-target="#albumCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#albumCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Next</span>
+            </button>
+        </div>
+
+        <img src="./assets/imagenes/stars1-drawing.svg" alt="Estrella" class="doodle doodle-star-bottom">
+    </section>
+
+    <!-- TOUR / CALENDARIO -->
+    <section id="tour" class="tour-section py-4 position-relative">
+        <div class="calendar-container mx-auto position-relative">
+            <div class="calendar-topbar position-relative">
+                <span class="calendar-watermark-june">JUNE</span>
+                <a href="tickets.html" target="_blank" rel="noopener" class="buy-tickets-link text-decoration-none">
+                    <h2 class="m-0">GET TICKETS</h2>
+                </a>
+            </div>
+            <div class="calendar-grid" id="tour-calendar"></div>
+        </div>
+    </section>
+
+    <template id="smiley-template">
+        <img src="./assets/imagenes/smilyface-drawing.svg" alt="smiley-face" class="smiley-red-vector">
+    </template>
+
+    <!-- TIENDA / MERCH -->
+    <section id="merch-shop" class="shop-preview-section container-fluid py-4 text-center position-relative">
+        <div class="merch-heading text-start mb-4">
+            <a href="merch.html" target="_blank" rel="noopener" class="buy-merch-link text-decoration-none d-inline-block">
+                <h2 class="text-uppercase m-0">SHOP ALL</h2>
+            </a>
+        </div>
+
+        <div id="merchCarouselMobile" class="carousel slide d-block d-md-none mx-auto" style="max-width: 300px;">
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <div class="product-card d-flex flex-column align-items-center px-4">
+                        <div class="product-image-wrapper w-100 position-relative mb-3">
+                            <img src="./assets/imagenes/hoodie28-mobile.png" alt="28 Hoodie" class="w-100 img-fluid">
+                        </div>
+                        <p class="product-price m-0">£40.00</p>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <div class="product-card d-flex flex-column align-items-center px-4">
+                        <div class="product-image-wrapper w-100 position-relative mb-3">
+                            <img src="./assets/imagenes/hoodie-hdigh3-mobile.png" alt="Tour Hoodie white"
+                                class="w-100 img-fluid">
+                        </div>
+                        <p class="product-price m-0">£80.00</p>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <div class="product-card d-flex flex-column align-items-center px-4">
+                        <div class="product-image-wrapper w-100 position-relative mb-3">
+                            <img src="./assets/imagenes/hoodie-hdigh2-mobile.png" alt="Tour Hoodie olive"
+                                class="w-100 img-fluid">
+                        </div>
+                        <p class="product-price m-0">£30.00</p>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <div class="product-card d-flex flex-column align-items-center px-4">
+                        <div class="product-image-wrapper w-100 position-relative mb-3">
+                            <img src="./assets/imagenes/hoodie-hdigh1-mobile.png" alt="Tour Hoodie black"
+                                class="w-100 img-fluid">
+                        </div>
+                        <p class="product-price m-0">£30.00</p>
+                    </div>
+                </div>
+            </div>
+            <button class="carousel-control-prev custom-carousel-arrow" type="button"
+                data-bs-target="#merchCarouselMobile" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next custom-carousel-arrow" type="button"
+                data-bs-target="#merchCarouselMobile" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Next</span>
+            </button>
+        </div>
+
+        <div class="row justify-content-center g-4 mx-auto d-none d-md-flex" style="max-width: 1200px;">
+            <div class="col-md-3">
+                <div class="product-card d-flex flex-column align-items-center">
+                    <div class="product-image-wrapper w-100 position-relative mb-3">
+                        <img src="./assets/imagenes/hoodie28-desktop.png" alt="28 Hoodie" class="w-100 img-fluid">
+                    </div>
+                    <p class="product-price m-0">£40.00</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="product-card d-flex flex-column align-items-center">
+                    <div class="product-image-wrapper w-100 position-relative mb-3">
+                        <img src="./assets/imagenes/hoodie-hdigh3-desktop.png" alt="Tour Hoodie white"
+                            class="w-100 img-fluid">
+                    </div>
+                    <p class="product-price m-0">£80.00</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="product-card d-flex flex-column align-items-center">
+                    <div class="product-image-wrapper w-100 position-relative mb-3">
+                        <img src="./assets/imagenes/hoodie-hdigh2-desktop.png" alt="Tour Hoodie olive"
+                            class="w-100 img-fluid">
+                    </div>
+                    <p class="product-price m-0">£30.00</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="product-card d-flex flex-column align-items-center">
+                    <div class="product-image-wrapper w-100 position-relative mb-3">
+                        <img src="./assets/imagenes/hoodie-hdigh1-desktop.png" alt="Tour Hoodie black"
+                            class="w-100 img-fluid">
+                    </div>
+                    <p class="product-price m-0">£30.00</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- VIDEOS (carrusel Bootstrap, 1 video + flechas) -->
+    <section id="youtube-carrousel"
+        class="videos-section container-fluid py-4 text-center position-relative overflow-hidden">
+        <div class="section-header position-relative mb-4 text-start">
+            <a href="https://www.youtube.com/@LouisTomlinson" target="_blank" rel="noopener" class="youtube-link">
+                <h2 class="see-more-title text-uppercase m-0">SEE MORE</h2>
+            </a>
+        </div>
+
+        <div id="videoCarousel" class="video-carousel-bs carousel slide mx-auto" data-bs-interval="false">
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <div class="video-frame ratio ratio-16x9">
+                        <div class="camera-corners"></div>
+                        <iframe src="https://www.youtube.com/embed/em3zc-7O6l4" title="Video 1" frameborder="0"
+                            allowfullscreen></iframe>
+                    </div>
+                    <p class="focused-video-title m-0 text-uppercase fw-bold text-white mt-3">RollingStone interview</p>
+                </div>
+                <div class="carousel-item">
+                    <div class="video-frame ratio ratio-16x9">
+                        <div class="camera-corners"></div>
+                        <iframe src="https://www.youtube.com/embed/ipVl6Tw52GA" title="Video 2 (Walls)" frameborder="0"
+                            allowfullscreen></iframe>
+                    </div>
+                    <p class="focused-video-title m-0 text-uppercase fw-bold text-white mt-3">Walls</p>
+                </div>
+                <div class="carousel-item">
+                    <div class="video-frame ratio ratio-16x9">
+                        <div class="camera-corners"></div>
+                        <iframe src="https://www.youtube.com/embed/LICLY1c7c6o?si=_199qRvjTR8w0hx8" title="Video 3"
+                            frameborder="0" allowfullscreen></iframe>
+                    </div>
+                    <p class="focused-video-title m-0 text-uppercase fw-bold text-white mt-3">Out of my System</p>
+                </div>
+            </div>
+
+            <button class="carousel-control-prev" type="button" data-bs-target="#videoCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#videoCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Next</span>
+            </button>
+
+            <div class="carousel-indicators position-static mt-3">
+                <button type="button" data-bs-target="#videoCarousel" data-bs-slide-to="0" class="active"
+                    aria-current="true" aria-label="Video 1"></button>
+                <button type="button" data-bs-target="#videoCarousel" data-bs-slide-to="1"
+                    aria-label="Video 2"></button>
+                <button type="button" data-bs-target="#videoCarousel" data-bs-slide-to="2"
+                    aria-label="Video 3"></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACTO  -->
+    <section id="contact" class="contact-section py-4 text-white">
+        <div class="contact-container container">
+            <h2 class="contact-title text-uppercase text-start mb-4">Contact</h2>
+            <p class="contact-subtitle text-center text-secondary mb-4">Got a problem? Let us fix it right away!</p>
+            <form class="contact-form d-flex flex-column gap-3 mx-auto" style="max-width: 600px;">
+                <div>
+                    <label for="nombre" class="visually-hidden">Full Name</label>
+                    <input type="text" id="nombre" class="form-control bg-dark border-secondary text-white"
+                        placeholder="Full Name" required>
+                </div>
+                <div>
+                    <label for="email" class="visually-hidden">E-mail</label>
+                    <input type="email" id="email" class="form-control bg-dark border-secondary text-white"
+                        placeholder="E-mail" required>
+                </div>
+                <div>
+                    <label for="mensaje" class="visually-hidden">Message</label>
+                    <textarea id="mensaje" class="form-control bg-dark border-secondary text-white" rows="4"
+                        placeholder="Your message" required></textarea>
+                </div>
+                <div class="form-check news-check d-flex align-items-center gap-2 mb-3">
+                    <input class="form-check-input bg-dark border-secondary m-0 flex-shrink-0" type="checkbox"
+                        id="newsCheck">
+                    <label class="form-check-label news-check-label m-0" for="newsCheck">I want to recibe
+                        notifications</label>
+                </div>
+                <button type="submit"
+                    class="btn-submit-custom btn py-2 text-uppercase fw-bold border-0 w-100">Send</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="site-footer bg-black text-white py-5">
+        <div class="container d-flex flex-column align-items-center gap-4">
+            <div class="footer-vector mb-2">
+                <img src="./assets/imagenes/walking-drawing.svg" alt="Walking silhouette"
+                    class="footer-vector-img w-100 h-100 object-fit-contain">
+            </div>
+            <p class="copyright-text m-0 text-uppercase fw-bold text-center">&copy; 2026 - Louis Tomlinson - All Rights
+                Reserved</p>
+            <p class="policy m-0 text-center text-secondary">PRIVACY POLICY | TERMS OF USE | DO NOT SELL MY INFORMATION
+                | COOKIES POLICY</p>
+        </div>
+    </footer>
+
+    <button id="backToTop" class="back-to-top" type="button" aria-label="Volver al inicio">&uarr;</button>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+        crossorigin="anonymous"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>

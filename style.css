@@ -1,0 +1,557 @@
+@import url("https://use.typekit.net/fxs0tcn.css");
+
+:root {
+  --background-body: #000000;
+  --text-color: #ffffff;
+  --border-color: #faf0e5;
+  --h1-color: #faf0e5;
+  --h2-color: #ff7545;
+  --h2-typo: "brush-up", sans-serif;
+  --h1-text-typo: "rock-salt-pro";
+  --ui-typo: Arial, Helvetica, sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body, html {
+    background-color: var(--background-body) !important;
+    color: var(--text-color);
+    font-family: var(--h1-text-typo), sans-serif;
+    overflow-x: clip;
+}
+
+.navbar, .hero-header, .fan-message-section, .music-player-section, .tour-section, .shop-preview-section, .videos-section, .contact-section, .site-footer {
+    background-color: var(--background-body) !important;
+}
+
+#navbar {
+    display: flex;
+    position: fixed;
+}
+
+h1, .main-title {
+    font-family: var(--h1-text-typo);
+    color: var(--h1-color);
+}
+
+h2,
+.see-more-title,
+.contact-title,
+.listen-now-link h2,
+.buy-tickets-link h2,
+.buy-merch-link h2 {
+    font-family: var(--h2-typo);
+    color: var(--h2-color);
+    font-size: 2rem;
+    text-align: left !important;
+    text-shadow: 3px 3px 0 #cc2910;   
+    letter-spacing: 1px;
+    margin-left: 10px;
+}
+
+/* h2 alineados al borde del contenido de cada sección (no al de la pantalla) */
+.player-header,
+.merch-heading,
+.section-header { margin-left: auto; margin-right: auto; }
+.player-header  { max-width: 260px; } 
+.merch-heading  { max-width: 300px; } 
+.section-header { max-width: 360px; } 
+.contact-title  { max-width: 600px; margin-left: auto; margin-right: auto; } 
+
+img { max-width: 100%; height: auto; }
+
+/* NAVBAR  */
+.logo-placeholder {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+}
+
+/* Dominio */
+.nav-domain {
+    font-family: var(--ui-typo);
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--text-color) !important;
+    white-space: nowrap;
+}
+.nav-domain:hover { color: var(--h2-color) !important; }
+
+/* menú hamburguesa */
+.custom-toggler-icon span {
+    display: block;
+    width: 28px;
+    height: 3px;
+    background-color: var(--h2-color);
+    border-radius: 2px;
+}
+
+.nav-link {
+    color: var(--text-color) !important;
+    text-transform: uppercase;
+    font-weight: bold;
+    font-size: 0.9rem;
+    transition: color 0.2s ease;
+}
+
+.nav-link:hover, .nav-link.active {
+    color: var(--h2-color) !important;
+}
+
+/* Animación de las barritas del botón (para volverlas X) */
+.custom-toggler-icon span { transition: transform 0.25s ease, opacity 0.2s ease; }
+
+.nav-divider {
+    width: calc(100% - 40px);
+    height: 2px;
+    background-color: var(--h2-color);
+    margin-top: 15px;
+    margin-bottom: 0px !important;
+}
+
+/* HEADER */
+header { margin-top: 0px !important; }
+
+.hero-header video {
+    display: block;
+    object-fit: cover;
+}
+
+.main-title {
+    font-size: 2rem;
+    pointer-events: none;
+    z-index: 2;
+    line-height: 1;
+}
+
+.title-first {
+    position: absolute;
+    top: 14%;
+    left: 12%;
+    transform: rotate(-10deg) translateY(20px);
+}
+
+.title-last {
+    position: absolute;
+    bottom: 14%;
+    right: 8%;
+    transform: rotate(-5deg);
+}
+
+/* MENSAJE A LAS FANS */
+.saturate-filter { filter: saturate(1.4); }
+
+/* Fotos más altas para dar espacio al mensaje superpuesto */
+.photo-container-square { aspect-ratio: 3 / 4; border-radius: 4px; }
+.photo-container-portrait { aspect-ratio: 3 / 4; border-radius: 4px; }
+
+/* Degradado oscuro detrás del texto para que se lea sobre la foto */
+.fan-collage::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 55%;
+    background: linear-gradient(to top, rgba(0,0,0,0.85) 10%, rgba(0,0,0,0) 100%);
+    border-radius: 0 0 4px 4px;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.scribble-overlay {
+    position: absolute;
+    top: -10px;
+    left: -10px;
+    z-index: 10;
+    width: 60px;
+    height: 60px;
+}
+.scribble-overlay img { width: 100%; height: auto; transform: rotate(-10deg); }
+
+.message-text-container {
+    bottom: 5%;
+    width: 100%;
+    z-index: 3;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.95);
+}
+
+.handwritten-msg {
+    font-family: var(--h1-text-typo);
+    font-size: clamp(0.55rem, 2.8vw, 1.4rem); 
+    line-height: 1.4;
+    white-space: nowrap;
+}
+
+/* Redes */
+.social-links-row { gap: 0.75rem; margin-top: 1.5rem; flex-wrap: nowrap; }
+.social-links-row a {
+    transition: transform 0.2s ease, color 0.2s ease;
+}
+.social-links-row a:hover { color: var(--h2-color) !important; transform: scale(1.2); }
+
+/* MÚSICA (carrusel Bootstrap de discos) */
+.listen-now-link h2, .buy-tickets-link h2, .buy-merch-link h2 {
+    transition: transform 0.2s ease;
+}
+
+.listen-now-link:hover h2, .buy-tickets-link:hover h2, .buy-merch-link:hover h2 {
+    transform: scale(1.05);
+}
+
+.doodle { position: absolute; z-index: 15; pointer-events: none; }
+.doodle-star-top { top: -10px; left: 10%; width: 30px; }
+.doodle-crown { top: -20px; right: 5%; width: 45px; transform: rotate(15deg); }
+.doodle-star-bottom { bottom: -10px; left: 10%; width: 35px; }
+
+/* Un disco a la vez, centrado y bien visible */
+.album-carousel-bs {
+    max-width: 260px;
+    padding: 0 40px;   
+    position: relative;
+}
+.album-frame {
+    background-color: rgba(255, 255, 255, 0.05);
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    max-width: 220px;
+}
+.album-frame img { border-radius: 4px; }
+
+/* Flechas naranjas y siempre visibles (discos + videos) */
+.album-carousel-bs .carousel-control-prev,
+.album-carousel-bs .carousel-control-next,
+.video-carousel-bs .carousel-control-prev,
+.video-carousel-bs .carousel-control-next {
+    width: 40px;
+    opacity: 1;
+}
+.album-carousel-bs .carousel-control-prev-icon,
+.album-carousel-bs .carousel-control-next-icon,
+.video-carousel-bs .carousel-control-prev-icon,
+.video-carousel-bs .carousel-control-next-icon {
+    filter: invert(56%) sepia(64%) saturate(2500%) hue-rotate(335deg) brightness(101%);
+}
+
+/* TOUR / CALENDARIO */
+.tour-section {
+    overflow-x: hidden;
+    width: 100%;  
+}
+
+.calendar-day:nth-child(n+10) {
+    display: none;          
+}
+
+.calendar-container {
+    width: 100%;              
+    max-width: 950px;
+    margin: 0 auto;
+    padding: 0 10px;    
+    position: relative;
+    background-color: var(--background-body);
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr)); 
+    gap: 8px;
+    position: relative;
+    z-index: 2;
+}
+
+.calendar-day {
+    background-color: var(--background-body);
+    border: 2px solid var(--border-color);
+    border-radius: 12px;
+    aspect-ratio: 1 / 1;
+    padding: 6px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    transition: transform 0.2s ease;
+}
+
+.day-number {
+    font-family: var(--h1-text-typo), cursive;
+    font-size: 1.1rem;
+    color: var(--text-color);
+    text-align: right;
+    width: 100%;
+}
+
+.calendar-day.show-date {
+    background-color: var(--border-color) !important;
+    color: #000000 !important;
+    border-color: var(--border-color);
+    cursor: pointer;
+}
+
+.calendar-day.show-date .day-number { color: #000000 !important; }
+
+.smiley-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 45px;
+}
+
+.smiley-red-vector {
+    height: 100%;
+    max-height: 40px;
+    object-fit: contain;
+    filter: drop-shadow(0px 0px 1px #cc1d00) saturate(5);
+}
+
+.city-name {
+    font-family: var(--h1-text-typo), sans-serif;
+    font-weight: bold;
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    text-align: center;
+    letter-spacing: 0.5px;
+    color: #000000;
+    line-height: 1.1;
+    width: 100%;
+    word-wrap: break-word;
+}
+
+/* Barra superior: JUNE (izq) + GET TICKETS (der) por encima de la grilla */
+.calendar-topbar {
+    position: relative;
+    height: 2rem; 
+    margin-bottom: 0.25rem;
+}
+
+.calendar-watermark-june {
+    position: absolute;
+    top: 0.6rem;
+    left: 2%;
+    font-family: var(--h1-text-typo);
+    font-size: 2rem;
+    line-height: 1;
+    color: #cc1d00;           
+    transform: rotate(-8deg);
+    pointer-events: none;
+    z-index: 5;      
+    letter-spacing: 2px;
+}
+
+.calendar-topbar .buy-tickets-link {
+    position: absolute;
+    top: -0.2rem;
+    right: 2%;
+    z-index: 6;
+}
+
+/*  TIENDA / MERCH */
+.product-image-wrapper {
+    background-color: rgba(255, 255, 255, 0.02);
+    border: 2px solid #333333;
+    border-radius: 4px;
+    padding: 15px;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.product-card:hover .product-image-wrapper { border-color: var(--h2-color); transform: translateY(-5px); }
+.product-price { font-family: var(--h1-text-typo); font-size: 1.2rem; margin-top: 10px; }
+
+.custom-carousel-arrow { width: 10%; }
+.carousel-control-prev-icon, .carousel-control-next-icon { filter: invert(0.5) sepia(1) saturate(5) hue-rotate(340deg); }
+
+/* VIDEOS (carrusel Bootstrap) */
+.youtube-link {
+    text-decoration: none;
+}
+.video-carousel-bs {
+    width: 100%;
+    max-width: 360px; 
+    padding: 0 8px;
+    position: relative;
+}
+.video-frame {
+    background-color: var(--background-body);
+    border: 2px solid var(--border-color);
+    border-radius: 4px;
+    padding: 3px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.9);
+}
+.video-frame iframe { border-radius: 3px; }
+
+.focused-video-title { font-family: Arial, sans-serif; font-size: 1.1rem; letter-spacing: 1px; }
+
+/* Indicadores del carrusel de videos */
+.video-carousel-bs .carousel-indicators [data-bs-target] {
+    width: 10px; height: 10px; border-radius: 50%;
+    background-color: var(--border-color); border: none; opacity: 0.35;
+}
+.video-carousel-bs .carousel-indicators .active { opacity: 1; }
+
+/* Esquinas cámara */
+.camera-corners { position: absolute; top: 12px; left: 12px; right: 12px; bottom: 12px; pointer-events: none; z-index: 1;}
+.camera-corners::before, .camera-corners::after { content: ''; position: absolute; width: 15px; height: 15px; border-color: rgba(255,255,255,0.7); border-style: solid; }
+.camera-corners::before { top: 0; left: 0; border-width: 2px 0 0 2px; }
+.camera-corners::after { bottom: 0; right: 0; border-width: 0 2px 2px 0; }
+
+/* CONTACTO */
+.form-control {
+    border-radius: 4px;
+    padding: 12px;
+    background-color: transparent !important;
+    border-color: var(--border-color) !important;
+    color: var(--text-color)!important;
+    font-family: var(--ui-typo);  
+    font-size: 1rem;
+}
+.form-control::placeholder { color: #9aa0a6 !important; opacity: 1; }
+.form-control:focus { border-color: var(--h2-color) !important; box-shadow: none; }
+.form-check-input:checked { background-color: var(--h2-color); border-color: var(--h2-color); }
+.news-check { justify-content: flex-start; }
+.news-check-label {
+    font-family: var(--ui-typo);
+    font-size: 0.8rem;
+    color: #adb5bd;
+    line-height: 1.2;
+}
+
+.btn-submit-custom {
+    background-color: var(--h2-color);
+    color: var(--text-color);
+    font-family: var(--h2-typo);
+    font-size: 1.1rem; 
+}
+.btn-submit-custom:hover { background-color: #e65220; color: #fff; }
+
+/* FOOTER */
+.site-footer { border-top: 1px solid #222222; }
+.footer-vector { max-width: 80px; }
+.copyright-text { font-family: var(--ui-typo); font-size: 0.8rem; letter-spacing: 0.5px; }
+.policy { font-family: var(--ui-typo); font-size: 0.75rem; letter-spacing: 0.5px; }
+
+/* BTN HACIA ARRIBA */
+.back-to-top {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: none;
+    background-color: var(--h2-color);
+    color: #fff;
+    font-size: 1.5rem;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 1035;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
+}
+.back-to-top.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+.back-to-top:hover { background-color: #e65220; }
+
+
+/* DESKTOP */
+@media (min-width: 768px) {
+    #header, #musica, #tour, #youtube-carrousel, #contact, #intro, #merch-shop {
+        margin-top: 150px !important;
+    }
+    .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 1030;
+        background-color: var(--background-body);
+    }
+    .navbar-collapse { justify-content: flex-end; }
+    .navbar-nav { text-align: right; font-size: 0.85rem;}
+
+    .main-title { font-size: 10rem; }
+    .hero-artwork { --bs-aspect-ratio: 42%; }
+    .title-first { top: 2%; left: 8%; transform: rotate(-10deg) translateY(10px); }
+    .title-last  { bottom: 8%; right: 6%; }
+    .nav-domain { font-size: 0.75rem; transform: translateY(-20px); }
+    .handwritten-msg { font-size: 1.8rem; }
+    h2, .see-more-title, .contact-title,
+    .listen-now-link h2, .buy-tickets-link h2, .buy-merch-link h2 {
+        font-size: 3rem;
+    }
+    .buy-tickets-link h2 { transform: translateY(-20px);}
+
+    /* Calendario mes completo */
+    .calendar-day:nth-child(n+10) { display: flex; }
+    .calendar-grid { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 14px; }
+    .calendar-day { aspect-ratio: 1.1 / 1; padding: 10px; }
+    .day-number { font-size: 1.4rem; }
+    .city-name { font-size: 0.6rem; }
+    .calendar-watermark-june { font-size: 5rem; display: flex; justify-content: end; }
+    .calendar-topbar { height: 4rem; }
+
+    /* Discos y videos más grandes en desktop */
+    .album-carousel-bs { max-width: 750px; padding: 0 64px; }
+    .album-frame { max-width: 500px; }
+    .video-carousel-bs { max-width: 900px; }
+
+    /* h2 alineados al contenido (anchos de desktop) */
+    .player-header  { max-width: 460px; }
+    .merch-heading  { max-width: 1200px; }
+    .section-header { max-width: 760px; }
+
+    /* SVG "-drawing" */
+    .doodle-star-top    { width: 65px; transform: translateX(-300px); }
+    .doodle-crown       { width: 120px; }
+    .doodle-star-bottom { width: 100px; transform: translateX(150px); }
+    .scribble-overlay   { width: 110px; height: 110px; top: -20px; left: -20px; }
+    .footer-vector      { max-width: 150px; }
+
+    /* Merch */
+    .product-image-wrapper { aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    .product-image-wrapper img { width: 100%; height: 100%; object-fit: contain; }
+}
+
+@media (max-width: 991.98px) {
+    .navbar-collapse.show,
+    .navbar-collapse.collapsing {
+        position: fixed;
+        inset: 0;
+        width: 100vw;
+        height: 100vh;
+        background-color: #000;
+        z-index: 1040;
+        display: flex !important;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 2rem;
+    }
+    .navbar-collapse.show .navbar-nav {
+        gap: 1.75rem;
+        text-align: center;
+        padding-top: 0 !important;
+    }
+    .navbar-collapse.show .nav-link { font-size: 1.6rem; }
+    .navbar-toggler { position: relative; z-index: 1060; }
+    .navbar-toggler[aria-expanded="true"] { position: fixed; top: 26px; right: 22px; }
+
+    /* Las 3 barritas se transforman en una X */
+    .navbar-toggler[aria-expanded="true"] .custom-toggler-icon span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .navbar-toggler[aria-expanded="true"] .custom-toggler-icon span:nth-child(2) { opacity: 0; }
+    .navbar-toggler[aria-expanded="true"] .custom-toggler-icon span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* el dominio centrado no pisa el botón hamburguesa */
+    .nav-domain { font-size: 0.45rem; max-width: 55%; overflow: hidden; text-overflow: ellipsis; }
+}
