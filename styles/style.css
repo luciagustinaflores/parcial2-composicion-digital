@@ -17,6 +17,8 @@
   box-sizing: border-box;
 }
 
+html { scroll-behavior: smooth; }
+
 body, html {
     background-color: var(--background-body) !important;
     color: var(--text-color);
@@ -24,26 +26,26 @@ body, html {
     overflow-x: clip;
 }
 
-.navbar, .hero-header, .fan-message-section, .music-player-section, .tour-section, .shop-preview-section, .videos-section, .contact-section, .site-footer {
+.navbar, .seccion-portada, .seccion-mensaje, .seccion-musica, .seccion-gira, .seccion-tienda, .seccion-videos, .seccion-contacto, .pie-pagina {
     background-color: var(--background-body) !important;
 }
 
-#navbar {
+#barra-nav {
     display: flex;
     position: fixed;
 }
 
-h1, .main-title {
+h1, .titulo-principal {
     font-family: var(--h1-text-typo);
     color: var(--h1-color);
 }
 
 h2,
-.see-more-title,
-.contact-title,
-.listen-now-link h2,
-.buy-tickets-link h2,
-.buy-merch-link h2 {
+.titulo-ver-mas,
+.titulo-contacto,
+.enlace-escuchar h2,
+.enlace-entradas h2,
+.enlace-tienda h2 {
     font-family: var(--h2-typo);
     color: var(--h2-color);
     font-size: 2rem;
@@ -53,26 +55,26 @@ h2,
     margin-left: 10px;
 }
 
-/* h2 alineados al borde del contenido de cada sección (no al de la pantalla) */
-.player-header,
-.merch-heading,
-.section-header { margin-left: auto; margin-right: auto; }
-.player-header  { max-width: 260px; } 
-.merch-heading  { max-width: 300px; } 
-.section-header { max-width: 360px; } 
-.contact-title  { max-width: 600px; margin-left: auto; margin-right: auto; } 
+/* h2 */
+.encabezado-musica,
+.encabezado-tienda,
+.encabezado-videos { margin-left: auto; margin-right: auto; }
+.encabezado-musica  { max-width: 260px; } 
+.encabezado-tienda  { max-width: 300px; } 
+.encabezado-videos { max-width: 360px; } 
+.titulo-contacto  { max-width: 600px; margin-left: auto; margin-right: auto; } 
 
 img { max-width: 100%; height: auto; }
 
 /* NAVBAR  */
-.logo-placeholder {
+.marca-sitio {
     width: 55px;
     height: 55px;
     border-radius: 50%;
 }
 
 /* Dominio */
-.nav-domain {
+.nombre-sitio {
     font-family: var(--ui-typo);
     font-size: 0.85rem;
     letter-spacing: 1px;
@@ -81,10 +83,10 @@ img { max-width: 100%; height: auto; }
     color: var(--text-color) !important;
     white-space: nowrap;
 }
-.nav-domain:hover { color: var(--h2-color) !important; }
+.nombre-sitio:hover { color: var(--h2-color) !important; }
 
 /* menú hamburguesa */
-.custom-toggler-icon span {
+.icono-menu span {
     display: block;
     width: 28px;
     height: 3px;
@@ -105,9 +107,9 @@ img { max-width: 100%; height: auto; }
 }
 
 /* Animación de las barritas del botón (para volverlas X) */
-.custom-toggler-icon span { transition: transform 0.25s ease, opacity 0.2s ease; }
+.icono-menu span { transition: transform 0.25s ease, opacity 0.2s ease; }
 
-.nav-divider {
+.divisor-nav {
     width: calc(100% - 40px);
     height: 2px;
     background-color: var(--h2-color);
@@ -118,26 +120,26 @@ img { max-width: 100%; height: auto; }
 /* HEADER */
 header { margin-top: 0px !important; }
 
-.hero-header video {
+.seccion-portada video {
     display: block;
     object-fit: cover;
 }
 
-.main-title {
+.titulo-principal {
     font-size: 2rem;
     pointer-events: none;
     z-index: 2;
     line-height: 1;
 }
 
-.title-first {
+.titulo-nombre {
     position: absolute;
     top: 14%;
     left: 12%;
     transform: rotate(-10deg) translateY(20px);
 }
 
-.title-last {
+.titulo-apellido {
     position: absolute;
     bottom: 14%;
     right: 8%;
@@ -145,14 +147,12 @@ header { margin-top: 0px !important; }
 }
 
 /* MENSAJE A LAS FANS */
-.saturate-filter { filter: saturate(1.4); }
+.filtro-saturado { filter: saturate(1.4); }
 
-/* Fotos más altas para dar espacio al mensaje superpuesto */
-.photo-container-square { aspect-ratio: 3 / 4; border-radius: 4px; }
-.photo-container-portrait { aspect-ratio: 3 / 4; border-radius: 4px; }
+.foto-cuadrada { aspect-ratio: 3 / 4; border-radius: 4px; }
+.foto-retrato { aspect-ratio: 3 / 4; border-radius: 4px; }
 
-/* Degradado oscuro detrás del texto para que se lea sobre la foto */
-.fan-collage::after {
+.collage-fans::after {
     content: "";
     position: absolute;
     left: 0; right: 0; bottom: 0;
@@ -163,7 +163,7 @@ header { margin-top: 0px !important; }
     z-index: 2;
 }
 
-.scribble-overlay {
+.garabato {
     position: absolute;
     top: -10px;
     left: -10px;
@@ -171,16 +171,16 @@ header { margin-top: 0px !important; }
     width: 60px;
     height: 60px;
 }
-.scribble-overlay img { width: 100%; height: auto; transform: rotate(-10deg); }
+.garabato img { width: 100%; height: auto; transform: rotate(-10deg); }
 
-.message-text-container {
+.contenedor-mensaje {
     bottom: 5%;
     width: 100%;
     z-index: 3;
     text-shadow: 0 2px 10px rgba(0,0,0,0.95);
 }
 
-.handwritten-msg {
+.mensaje-manuscrito {
     font-family: var(--h1-text-typo);
     font-size: clamp(0.55rem, 2.8vw, 1.4rem); 
     line-height: 1.4;
@@ -188,67 +188,65 @@ header { margin-top: 0px !important; }
 }
 
 /* Redes */
-.social-links-row { gap: 0.75rem; margin-top: 1.5rem; flex-wrap: nowrap; }
-.social-links-row a {
+.fila-redes { gap: 0.75rem; margin-top: 1.5rem; flex-wrap: nowrap; }
+.fila-redes a {
     transition: transform 0.2s ease, color 0.2s ease;
 }
-.social-links-row a:hover { color: var(--h2-color) !important; transform: scale(1.2); }
+.fila-redes a:hover { color: var(--h2-color) !important; transform: scale(1.2); }
 
-/* MÚSICA (carrusel Bootstrap de discos) */
-.listen-now-link h2, .buy-tickets-link h2, .buy-merch-link h2 {
+/* MÚSICA */
+.enlace-escuchar h2, .enlace-entradas h2, .enlace-tienda h2 {
     transition: transform 0.2s ease;
 }
 
-.listen-now-link:hover h2, .buy-tickets-link:hover h2, .buy-merch-link:hover h2 {
+.enlace-escuchar:hover h2, .enlace-entradas:hover h2, .enlace-tienda:hover h2 {
     transform: scale(1.05);
 }
 
-.doodle { position: absolute; z-index: 15; pointer-events: none; }
-.doodle-star-top { top: -10px; left: 10%; width: 30px; }
-.doodle-crown { top: -20px; right: 5%; width: 45px; transform: rotate(15deg); }
-.doodle-star-bottom { bottom: -10px; left: 10%; width: 35px; }
+.dibujo { position: absolute; z-index: 15; pointer-events: none; }
+.dibujo-estrella-arriba { top: -10px; left: 10%; width: 30px; }
+.dibujo-corona { top: -20px; right: 5%; width: 45px; transform: rotate(15deg); }
+.dibujo-estrella-abajo { bottom: -10px; left: 10%; width: 35px; }
 
 /* Un disco a la vez, centrado y bien visible */
-.album-carousel-bs {
+.carrusel-discos {
     max-width: 260px;
     padding: 0 40px;   
     position: relative;
 }
-.album-frame {
+.marco-disco {
     background-color: rgba(255, 255, 255, 0.05);
     padding: 10px;
     border-radius: 10px;
     border: 1px solid rgba(255, 255, 255, 0.1);
     max-width: 220px;
 }
-.album-frame img { border-radius: 4px; }
+.marco-disco img { border-radius: 4px; }
 
 /* Flechas naranjas y siempre visibles (discos + videos) */
-.album-carousel-bs .carousel-control-prev,
-.album-carousel-bs .carousel-control-next,
-.video-carousel-bs .carousel-control-prev,
-.video-carousel-bs .carousel-control-next {
+.carrusel-discos .carousel-control-prev,
+.carrusel-discos .carousel-control-next,
+.carrusel-videos .carousel-control-prev,
+.carrusel-videos .carousel-control-next {
     width: 40px;
     opacity: 1;
 }
-.album-carousel-bs .carousel-control-prev-icon,
-.album-carousel-bs .carousel-control-next-icon,
-.video-carousel-bs .carousel-control-prev-icon,
-.video-carousel-bs .carousel-control-next-icon {
+.carrusel-discos .carousel-control-prev-icon,
+.carrusel-discos .carousel-control-next-icon,
+.carrusel-videos .carousel-control-prev-icon,
+.carrusel-videos .carousel-control-next-icon {
     filter: invert(56%) sepia(64%) saturate(2500%) hue-rotate(335deg) brightness(101%);
 }
 
 /* TOUR / CALENDARIO */
-.tour-section {
+.seccion-gira {
     overflow-x: hidden;
     width: 100%;  
 }
 
-.calendar-day:nth-child(n+10) {
-    display: none;          
-}
+.grilla-calendario > .col:nth-child(n+10) { display: none; }
 
-.calendar-container {
+.contenedor-calendario {
     width: 100%;              
     max-width: 950px;
     margin: 0 auto;
@@ -257,15 +255,9 @@ header { margin-top: 0px !important; }
     background-color: var(--background-body);
 }
 
-.calendar-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr)); 
-    gap: 8px;
-    position: relative;
-    z-index: 2;
-}
+.grilla-calendario { position: relative; z-index: 2; }
 
-.calendar-day {
+.dia-calendario {
     background-color: var(--background-body);
     border: 2px solid var(--border-color);
     border-radius: 12px;
@@ -278,7 +270,7 @@ header { margin-top: 0px !important; }
     transition: transform 0.2s ease;
 }
 
-.day-number {
+.numero-dia {
     font-family: var(--h1-text-typo), cursive;
     font-size: 1.1rem;
     color: var(--text-color);
@@ -286,30 +278,30 @@ header { margin-top: 0px !important; }
     width: 100%;
 }
 
-.calendar-day.show-date {
+.dia-calendario.dia-show {
     background-color: var(--border-color) !important;
     color: #000000 !important;
     border-color: var(--border-color);
     cursor: pointer;
 }
 
-.calendar-day.show-date .day-number { color: #000000 !important; }
+.dia-calendario.dia-show .numero-dia { color: #000000 !important; }
 
-.smiley-wrapper {
+.contenedor-smiley {
     display: flex;
     justify-content: center;
     align-items: center;
     height: 45px;
 }
 
-.smiley-red-vector {
+.smiley-rojo {
     height: 100%;
     max-height: 40px;
     object-fit: contain;
     filter: drop-shadow(0px 0px 1px #cc1d00) saturate(5);
 }
 
-.city-name {
+.nombre-ciudad {
     font-family: var(--h1-text-typo), sans-serif;
     font-weight: bold;
     font-size: 0.65rem;
@@ -322,14 +314,14 @@ header { margin-top: 0px !important; }
     word-wrap: break-word;
 }
 
-/* Barra superior: JUNE (izq) + GET TICKETS (der) por encima de la grilla */
-.calendar-topbar {
+/* Barra superior: JUNE + GET TICKETS */
+.barra-calendario {
     position: relative;
     height: 2rem; 
     margin-bottom: 0.25rem;
 }
 
-.calendar-watermark-june {
+.marca-junio {
     position: absolute;
     top: 0.6rem;
     left: 2%;
@@ -343,7 +335,7 @@ header { margin-top: 0px !important; }
     letter-spacing: 2px;
 }
 
-.calendar-topbar .buy-tickets-link {
+.barra-calendario .enlace-entradas {
     position: absolute;
     top: -0.2rem;
     right: 2%;
@@ -351,7 +343,7 @@ header { margin-top: 0px !important; }
 }
 
 /*  TIENDA / MERCH */
-.product-image-wrapper {
+.marco-producto {
     background-color: rgba(255, 255, 255, 0.02);
     border: 2px solid #333333;
     border-radius: 4px;
@@ -359,45 +351,45 @@ header { margin-top: 0px !important; }
     transition: transform 0.3s ease, border-color 0.3s ease;
 }
 
-.product-card:hover .product-image-wrapper { border-color: var(--h2-color); transform: translateY(-5px); }
-.product-price { font-family: var(--h1-text-typo); font-size: 1.2rem; margin-top: 10px; }
+.tarjeta-producto:hover .marco-producto { border-color: var(--h2-color); transform: translateY(-5px); }
+.precio-producto { font-family: var(--h1-text-typo); font-size: 1.2rem; margin-top: 10px; }
 
-.custom-carousel-arrow { width: 10%; }
+.flecha-carrusel { width: 10%; }
 .carousel-control-prev-icon, .carousel-control-next-icon { filter: invert(0.5) sepia(1) saturate(5) hue-rotate(340deg); }
 
 /* VIDEOS (carrusel Bootstrap) */
-.youtube-link {
+.enlace-youtube {
     text-decoration: none;
 }
-.video-carousel-bs {
+.carrusel-videos {
     width: 100%;
     max-width: 360px; 
     padding: 0 8px;
     position: relative;
 }
-.video-frame {
+.marco-video {
     background-color: var(--background-body);
     border: 2px solid var(--border-color);
     border-radius: 4px;
     padding: 3px;
     box-shadow: 0 10px 30px rgba(0,0,0,0.9);
 }
-.video-frame iframe { border-radius: 3px; }
+.marco-video iframe { border-radius: 3px; }
 
-.focused-video-title { font-family: Arial, sans-serif; font-size: 1.1rem; letter-spacing: 1px; }
+.titulo-video { font-family: Arial, sans-serif; font-size: 1.1rem; letter-spacing: 1px; }
 
 /* Indicadores del carrusel de videos */
-.video-carousel-bs .carousel-indicators [data-bs-target] {
+.carrusel-videos .carousel-indicators [data-bs-target] {
     width: 10px; height: 10px; border-radius: 50%;
     background-color: var(--border-color); border: none; opacity: 0.35;
 }
-.video-carousel-bs .carousel-indicators .active { opacity: 1; }
+.carrusel-videos .carousel-indicators .active { opacity: 1; }
 
 /* Esquinas cámara */
-.camera-corners { position: absolute; top: 12px; left: 12px; right: 12px; bottom: 12px; pointer-events: none; z-index: 1;}
-.camera-corners::before, .camera-corners::after { content: ''; position: absolute; width: 15px; height: 15px; border-color: rgba(255,255,255,0.7); border-style: solid; }
-.camera-corners::before { top: 0; left: 0; border-width: 2px 0 0 2px; }
-.camera-corners::after { bottom: 0; right: 0; border-width: 0 2px 2px 0; }
+.esquinas-camara { position: absolute; top: 12px; left: 12px; right: 12px; bottom: 12px; pointer-events: none; z-index: 1;}
+.esquinas-camara::before, .esquinas-camara::after { content: ''; position: absolute; width: 15px; height: 15px; border-color: rgba(255,255,255,0.7); border-style: solid; }
+.esquinas-camara::before { top: 0; left: 0; border-width: 2px 0 0 2px; }
+.esquinas-camara::after { bottom: 0; right: 0; border-width: 0 2px 2px 0; }
 
 /* CONTACTO */
 .form-control {
@@ -412,30 +404,30 @@ header { margin-top: 0px !important; }
 .form-control::placeholder { color: #9aa0a6 !important; opacity: 1; }
 .form-control:focus { border-color: var(--h2-color) !important; box-shadow: none; }
 .form-check-input:checked { background-color: var(--h2-color); border-color: var(--h2-color); }
-.news-check { justify-content: flex-start; }
-.news-check-label {
+.check-novedades { justify-content: flex-start; }
+.etiqueta-novedades {
     font-family: var(--ui-typo);
     font-size: 0.8rem;
     color: #adb5bd;
     line-height: 1.2;
 }
 
-.btn-submit-custom {
+.boton-enviar {
     background-color: var(--h2-color);
     color: var(--text-color);
     font-family: var(--h2-typo);
     font-size: 1.1rem; 
 }
-.btn-submit-custom:hover { background-color: #e65220; color: #fff; }
+.boton-enviar:hover { background-color: #e65220; color: #fff; }
 
 /* FOOTER */
-.site-footer { border-top: 1px solid #222222; }
-.footer-vector { max-width: 80px; }
-.copyright-text { font-family: var(--ui-typo); font-size: 0.8rem; letter-spacing: 0.5px; }
-.policy { font-family: var(--ui-typo); font-size: 0.75rem; letter-spacing: 0.5px; }
+.pie-pagina { border-top: 1px solid #222222; }
+.vector-pie { max-width: 80px; }
+.texto-derechos { font-family: var(--ui-typo); font-size: 0.8rem; letter-spacing: 0.5px; }
+.politicas { font-family: var(--ui-typo); font-size: 0.75rem; letter-spacing: 0.5px; }
 
 /* BTN HACIA ARRIBA */
-.back-to-top {
+.volver-arriba {
     position: fixed;
     bottom: 24px;
     right: 24px;
@@ -453,25 +445,18 @@ header { margin-top: 0px !important; }
     cursor: pointer;
     z-index: 1035;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(10px);
-    transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
+    text-decoration: none;
 }
-.back-to-top.show {
-    opacity: 1;
-    visibility: visible;
-    transform: translateY(0);
-}
-.back-to-top:hover { background-color: #e65220; }
+
+.volver-arriba:hover { background-color: #e65220; }
 
 
-/* DESKTOP */
-@media (min-width: 768px) {
+/* TABLET/DESKTOP */
+@media (min-width: 570px) {
     #header, #musica, #tour, #youtube-carrousel, #contact, #intro, #merch-shop {
         margin-top: 150px !important;
     }
-    .site-header {
+    .barra-navegacion {
         position: sticky;
         top: 0;
         z-index: 1030;
@@ -480,47 +465,47 @@ header { margin-top: 0px !important; }
     .navbar-collapse { justify-content: flex-end; }
     .navbar-nav { text-align: right; font-size: 0.85rem;}
 
-    .main-title { font-size: 10rem; }
-    .hero-artwork { --bs-aspect-ratio: 42%; }
-    .title-first { top: 2%; left: 8%; transform: rotate(-10deg) translateY(10px); }
-    .title-last  { bottom: 8%; right: 6%; }
-    .nav-domain { font-size: 0.75rem; transform: translateY(-20px); }
-    .handwritten-msg { font-size: 1.8rem; }
-    h2, .see-more-title, .contact-title,
-    .listen-now-link h2, .buy-tickets-link h2, .buy-merch-link h2 {
+    .titulo-principal { font-size: 5.5rem; }
+    .arte-portada { --bs-aspect-ratio: 42%; }
+    .titulo-nombre { top: 2%; left: 8%; transform: rotate(-10deg) translateY(10px); }
+    .titulo-apellido  { bottom: 8%; right: 6%; }
+    .nombre-sitio { font-size: 0.75rem; transform: translateY(-20px); }
+    .mensaje-manuscrito { font-size: 1.1rem; }
+    h2, .titulo-ver-mas, .titulo-contacto,
+    .enlace-escuchar h2, .enlace-entradas h2, .enlace-tienda h2 {
         font-size: 3rem;
     }
-    .buy-tickets-link h2 { transform: translateY(-20px);}
+    .enlace-entradas h2 { transform: translateY(-20px);}
 
     /* Calendario mes completo */
-    .calendar-day:nth-child(n+10) { display: flex; }
-    .calendar-grid { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 14px; }
-    .calendar-day { aspect-ratio: 1.1 / 1; padding: 10px; }
-    .day-number { font-size: 1.4rem; }
-    .city-name { font-size: 0.6rem; }
-    .calendar-watermark-june { font-size: 5rem; display: flex; justify-content: end; }
-    .calendar-topbar { height: 4rem; }
+    .grilla-calendario > .col:nth-child(n+10) { display: block; }
+    
+    .dia-calendario { aspect-ratio: 1.1 / 1; padding: 10px; }
+    .numero-dia { font-size: 1.4rem; }
+    .nombre-ciudad { font-size: 0.6rem; }
+    .marca-junio { font-size: 5rem; display: flex; justify-content: end; }
+    .barra-calendario { height: 4rem; }
 
     /* Discos y videos más grandes en desktop */
-    .album-carousel-bs { max-width: 750px; padding: 0 64px; }
-    .album-frame { max-width: 500px; }
-    .video-carousel-bs { max-width: 900px; }
+    .carrusel-discos { max-width: 750px; padding: 0 64px; }
+    .marco-disco { max-width: 500px; }
+    .carrusel-videos { max-width: 900px; }
 
     /* h2 alineados al contenido (anchos de desktop) */
-    .player-header  { max-width: 460px; }
-    .merch-heading  { max-width: 1200px; }
-    .section-header { max-width: 760px; }
+    .encabezado-musica  { max-width: 460px; }
+    .encabezado-tienda  { max-width: 1200px; }
+    .encabezado-videos { max-width: 760px; }
 
     /* SVG "-drawing" */
-    .doodle-star-top    { width: 65px; transform: translateX(-300px); }
-    .doodle-crown       { width: 120px; }
-    .doodle-star-bottom { width: 100px; transform: translateX(150px); }
-    .scribble-overlay   { width: 110px; height: 110px; top: -20px; left: -20px; }
-    .footer-vector      { max-width: 150px; }
+    .dibujo-estrella-arriba    { width: 65px; transform: translateX(-300px); }
+    .dibujo-corona       { width: 120px; }
+    .dibujo-estrella-abajo { width: 100px; transform: translateX(150px); }
+    .garabato   { width: 110px; height: 110px; top: -20px; left: -20px; }
+    .vector-pie      { max-width: 150px; }
 
     /* Merch */
-    .product-image-wrapper { aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center; overflow: hidden; }
-    .product-image-wrapper img { width: 100%; height: 100%; object-fit: contain; }
+    .marco-producto { aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    .marco-producto img { width: 100%; height: 100%; object-fit: contain; }
 }
 
 @media (max-width: 991.98px) {
@@ -548,10 +533,412 @@ header { margin-top: 0px !important; }
     .navbar-toggler[aria-expanded="true"] { position: fixed; top: 26px; right: 22px; }
 
     /* Las 3 barritas se transforman en una X */
-    .navbar-toggler[aria-expanded="true"] .custom-toggler-icon span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-    .navbar-toggler[aria-expanded="true"] .custom-toggler-icon span:nth-child(2) { opacity: 0; }
-    .navbar-toggler[aria-expanded="true"] .custom-toggler-icon span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    .navbar-toggler[aria-expanded="true"] .icono-menu span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .navbar-toggler[aria-expanded="true"] .icono-menu span:nth-child(2) { opacity: 0; }
+    .navbar-toggler[aria-expanded="true"] .icono-menu span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
     /* el dominio centrado no pisa el botón hamburguesa */
-    .nav-domain { font-size: 0.45rem; max-width: 55%; overflow: hidden; text-overflow: ellipsis; }
+    .nombre-sitio { font-size: 0.45rem; max-width: 55%; overflow: hidden; text-overflow: ellipsis; }
 }
+
+/* MÚSICA */
+.lanzamiento-destacado { position: relative; }
+
+.portada-album img { width: 100%; display: block; border-radius: 6px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6); }
+
+
+
+.sobretitulo-album {
+    font-family: var(--ui-typo);
+    color: var(--h2-color);
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    font-size: 0.8rem;
+    margin-bottom: 0.75rem;
+}
+.titulo-album {
+    font-family: var(--h1-text-typo);
+    color: var(--h1-color);
+    text-transform: uppercase;
+    font-size: 1rem;
+    line-height: 0.95;
+    letter-spacing: 1px;
+    margin: 0 0 1rem;
+}
+.descripcion-album {
+    font-family: var(--ui-typo);
+    color: #9a9a9a;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    margin-bottom: 1.5rem;
+    max-width: 52ch;
+}
+
+/* Botones de compra */
+.fila-compra { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 2rem; }
+.boton-comprar, .boton-vinilo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--h2-typo);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-decoration: none;
+    padding: 0.7rem 1.4rem;
+    border-radius: 4px;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+.boton-comprar { background-color: var(--h2-color); color: #fff; }
+.boton-comprar:hover { background-color: #e65220; color: #fff; transform: translateY(-2px); }
+.boton-vinilo { background-color: transparent; color: var(--border-color); border: 1px solid rgba(250, 240, 229, 0.4); }
+.boton-vinilo:hover { border-color: var(--h2-color); color: var(--h2-color); transform: translateY(-2px); }
+.boton-comprar.sm, .boton-vinilo.sm { padding: 0.5rem 1.1rem; font-size: 0.9rem; }
+
+/* Tracklist */
+.etiqueta-temas { font-family: var(--ui-typo); color: #777; text-transform: uppercase; letter-spacing: 3px; font-size: 0.75rem; margin-bottom: 0.75rem; }
+.listaTemas { list-style: none; margin: 0; padding: 0; }
+.listaTemas li { display: flex; align-items: center; gap: 1rem; padding: 0.6rem 0; border-bottom: 1px solid rgba(250, 240, 229, 0.08); }
+.numero-tema { font-family: var(--ui-typo); color: #666; font-size: 0.8rem; width: 1.6rem; flex-shrink: 0; }
+.nombre-tema { font-family: var(--h2-typo); color: var(--h1-color); text-transform: uppercase; letter-spacing: 0.5px; font-size: 1rem; }
+
+/* Tracks ocultos */
+.listaTemas li.tema-oculto { display: none; }
+.listaTemas.mostrar-todos li.tema-oculto { display: flex; }
+
+.boton-mas-temas {
+    margin-top: 1rem;
+    background: transparent;
+    border: none;
+    color: var(--h2-color);
+    font-family: var(--ui-typo);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.25rem 0;
+}
+.boton-mas-temas:hover { color: #e65220; }
+.boton-mas-temas i { transition: transform 0.2s ease; }
+.boton-mas-temas[aria-expanded="true"] i { transform: rotate(180deg); }
+.boton-mas-temas .etiqueta-menos { display: none; }
+.boton-mas-temas[aria-expanded="true"] .etiqueta-mas { display: none; }
+.boton-mas-temas[aria-expanded="true"] .etiqueta-menos { display: inline; }
+
+/* DISCOGRAFÍA */
+.titulo-discografia { margin-left: 0 !important; } 
+.cantidad-discos { font-family: var(--ui-typo); color: #888; font-size: 0.9rem; }
+.encabezado-discografia { border-bottom: 1px solid rgba(250, 240, 229, 0.15); padding-bottom: 1rem; }
+
+
+
+.tarjeta-disco { display: flex; flex-direction: column; }
+.portada-disco { position: relative; margin-bottom: 1rem; }
+.portada-disco img { width: 100%; display: block; border-radius: 4px; }
+.anio-disco {
+    position: absolute;
+    top: 10px;
+    left: 12px;
+    font-family: var(--ui-typo);
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    text-shadow: 0 1px 5px rgba(0, 0, 0, 0.9);
+}
+.titulo-disco { font-family: var(--h2-typo); color: var(--h1-color); text-transform: uppercase; font-size: 1.5rem; letter-spacing: 0.5px; margin: 0 0 0.5rem; }
+.descripcion-disco { font-family: var(--ui-typo); color: #9a9a9a; font-size: 0.9rem; line-height: 1.45; margin: 0 0 0.85rem; }
+.temas-disco { font-family: var(--ui-typo); color: #777; text-transform: uppercase; letter-spacing: 2px; font-size: 0.8rem; margin: 0 0 1rem; }
+.botones-disco { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: auto; }
+
+.dibujo-musica { position: absolute; z-index: 15; pointer-events: none; }
+.dibujo-estrella-musica  { width: 40px; top: 0.5rem; right: 1rem; transform: rotate(8deg); }
+.dibujo-corona-musica { width: 45px; }
+
+/* TABLET/DESKTOP (>=768px) */
+
+@media (min-width: 570px) {
+        .titulo-album { font-size: 2.5rem; }
+
+    .titulo-disco { font-size: 1.7rem; }
+
+    .dibujo-estrella-musica { width: 60px; right: 2rem; }
+}
+
+
+/* TOUR / TICKETS */
+header { margin-top: 0px !important; }
+
+header img {
+    display: block;
+    width: 100%; height: auto;
+    object-fit: cover;
+}
+
+.portada-gira { background-color: var(--background-body); }
+
+.sobretitulo-gira {
+    font-family: var(--ui-typo);
+    color: var(--h2-color);
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin-bottom: 30px;
+    transform: translateY(-50px)
+}
+
+.titulo-gira {
+    font-family: var(--h1-text-typo);
+    color: var(--h1-color);
+    text-transform: uppercase;
+    font-size: 3rem;
+    line-height: 0.95;
+    letter-spacing: 1px;
+    display: flex;
+    z-index: 5;
+    transform: translateY(-120px);
+}
+
+.titulo-fechas { margin-left: 0 !important; } 
+.cantidad-fechas {
+    font-family: var(--ui-typo);
+    color: #888;
+    font-size: 0.9rem;
+}
+
+.lista-fechas { border-top: 1px solid rgba(250, 240, 229, 0.15); }
+
+.fecha-gira {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 18px;
+    padding: 1.25rem 0;
+    border-bottom: 1px solid rgba(250, 240, 229, 0.15);
+}
+
+/* Bloque de fecha */
+.bloque-fecha { width: 56px; flex-shrink: 0; text-align: center; line-height: 1; }
+.mes   { display: block; font-family: var(--ui-typo); font-weight: 700; font-size: 0.7rem; letter-spacing: 1px; color: #cc1d00; text-transform: uppercase; }
+.dia     { display: block; font-family: var(--h1-text-typo); font-size: 1rem; color: var(--h1-color); }
+.dia-semana { display: block; font-family: var(--ui-typo); font-size: 0.65rem; letter-spacing: 1px; color: #888; text-transform: uppercase; margin-top: 3px; }
+
+/* Ciudad / venue / teloneros */
+.info-fecha  { flex: 1 1 55%; min-width: 0; }
+.ciudad  { font-family: var(--h1-text-typo); font-size: 1.25rem; color: var(--h1-color); text-transform: uppercase; letter-spacing: 0.5px; }
+.lugar { font-family: var(--ui-typo); font-size: 0.85rem; color: #999; text-transform: none; letter-spacing: 0; }
+.teloneros { font-family: var(--ui-typo); font-size: 0.8rem; color: #777; margin-top: 4px; }
+
+/* Precio + botón */
+.accion-fecha { display: flex; align-items: center; gap: 1rem; margin-left: auto; width: 100%; justify-content: flex-end; }
+.precio { font-family: var(--h2-typo); font-size: 1.3rem; color: var(--h1-color); }
+
+.boton-entrada {
+    display: inline-block;
+    background-color: var(--h2-color);
+    color: #fff;
+    font-family: var(--h2-typo);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-decoration: none;
+    padding: 0.5rem 1.5rem;
+    border-radius: 4px;
+    white-space: nowrap;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+.boton-entrada:hover { background-color: #e65220; color: #fff; transform: translateY(-2px); }
+.boton-entrada.agotado { background-color: #2a2a2a; color: #777; cursor: default; pointer-events: none; }
+
+/* TABLET/DESKTOP (>=768px) */
+@media (min-width: 570px) {
+    .sobretitulo-gira {font-size: 1.5rem;}
+    .titulo-gira { font-size: 3.5rem; }
+    .accion-fecha   { width: auto; }
+    .info-fecha  { flex: 1 1 auto; }
+    .bloque-fecha { width: 64px; }
+    .dia   { font-size: 1.5rem; }
+    .ciudad  { font-size: 1rem; }
+}
+
+/* ---------- MERCH (ex merch-style.css) ---------- */
+.portada-tienda {
+    position: relative;
+    width: 100%;
+    height: 42vh;
+    min-height: 260px;
+    max-height: 460px;
+    overflow: hidden;
+    background-color: var(--background-body);
+}
+.imagen-portada-tienda { width: 100%; height: 100%; object-fit: cover; display: block; }
+.overlay-portada-tienda {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    padding: 1.5rem 1.25rem;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.4) 50%, rgba(0, 0, 0, 0) 100%);
+}
+.sobretitulo-tienda {
+    font-family: var(--ui-typo);
+    color: var(--h2-color);
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+.titulo-tienda {
+    font-family: var(--h1-text-typo);
+    color: var(--h1-color);
+    text-transform: uppercase;
+    font-size: 2rem;
+    line-height: 0.95;
+    letter-spacing: 1px;
+    margin: 0;
+}
+
+/* PESTAÑAS DE FILTRO */
+.pestanias-merch {
+    display: flex;
+    gap: 1.5rem;
+    border-bottom: 1px solid rgba(250, 240, 229, 0.15);
+    overflow-x: auto;
+    scrollbar-width: none; 
+}
+.pestanias-merch::-webkit-scrollbar { display: none; } 
+.pestania-merch {
+    background: none;
+    border: none;
+    color: #888;
+    font-family: var(--ui-typo);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 0.85rem;
+    padding: 0.75rem 0;
+    cursor: pointer;
+    position: relative;
+    white-space: nowrap;
+    transition: color 0.2s ease;
+}
+.pestania-merch:hover { color: var(--border-color); }
+.pestania-merch.active { color: var(--h2-color); }
+.pestania-merch.active::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: -1px;
+    height: 2px;
+    background: var(--h2-color);
+}
+
+/* GRILLA DE PRODUCTOS */
+
+.tarjeta-merch { display: flex; flex-direction: column; }
+
+.marco-merch {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    border-radius: 4px;
+    background: #111;
+    margin-bottom: 0.6rem;
+}
+.marco-merch img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: opacity 0.35s ease;
+}
+.merch-dorso { opacity: 0; }
+.tarjeta-merch:hover .merch-dorso { opacity: 1; }   /* dorso al pasar el mouse */
+
+.etiqueta-merch {
+    position: absolute;
+    top: 8px; left: 8px;
+    z-index: 2;
+    font-family: var(--ui-typo);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 0.65rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: 2px;
+}
+.etiqueta-nuevo        { background: var(--h2-color); color: #fff; }
+.etiqueta-limitado    { background: var(--border-color); color: #000; }
+.etiqueta-masvendido { background: #1a1a1a; color: var(--border-color); border: 1px solid rgba(250, 240, 229, 0.3); }
+
+.meta-merch { display: flex; align-items: baseline; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.6rem; }
+.nombre-merch { font-family: var(--h2-typo); color: var(--h1-color); text-transform: uppercase; font-size: 0.95rem; letter-spacing: 0.5px; line-height: 1.1; }
+.precio-merch { font-family: var(--ui-typo); color: var(--h1-color); font-size: 1rem; flex-shrink: 0; }
+
+.boton-agregar {
+    width: 100%;
+    background: var(--h2-color);
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    font-family: var(--h2-typo);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 0.85rem;
+    padding: 0.6rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    margin-top: auto;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+.boton-agregar:hover { background: #e65220; transform: translateY(-2px); }
+
+/* ---------- TABLET / DESKTOP ---------- */
+
+@media (min-width: 570px) {
+    .portada-tienda { height: 48vh; max-height: 520px; }
+    .overlay-portada-tienda { padding: 2.5rem 3rem; }
+    .titulo-tienda { font-size: 3.5rem; }
+    .sobretitulo-tienda { font-size: 1rem; transform: translateY(25px); }
+}
+@media (min-width: 991px) {
+}
+
+
+/* PESTAÑAS BOOTSTRAP (merch)  */
+.pestanias-merch { border-bottom: 1px solid rgba(250, 240, 229, 0.15); gap: 1.5rem; flex-wrap: nowrap; overflow-x: auto; }
+.pestanias-merch::-webkit-scrollbar { display: none; }
+.pestanias-merch .nav-link {
+    background: none; border: none; color: #888;
+    font-family: var(--ui-typo); font-weight: 700; text-transform: uppercase;
+    letter-spacing: 2px; font-size: 0.85rem; padding: 0.75rem 0; white-space: nowrap;
+    position: relative;
+}
+.pestanias-merch .nav-link:hover { color: var(--border-color); }
+.pestanias-merch .nav-link.active { color: var(--h2-color); background: none; }
+.pestanias-merch .nav-link.active::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--h2-color);
+}
+
+/* DESKTOP (>=992px) */
+@media (min-width: 991px) {
+    .titulo-principal { font-size: 12rem; }
+    .titulo-gira { font-size: 8rem; }
+    .titulo-tienda { font-size: 4rem; }
+    .mensaje-manuscrito { font-size: 1.8rem; }
+    h2, .titulo-ver-mas, .titulo-contacto,
+    .enlace-escuchar h2, .enlace-entradas h2, .enlace-tienda h2 { font-size: 3.4rem; }
+}
+
+/* AJUSTES PARA <picture> Y LISTAS SEMÁNTICAS */
+.lista-fechas { list-style: none; padding-left: 0; margin: 0; }
+.portada-tienda > picture { display: block; width: 100%; height: 100%; }
+.ratio > picture { display: block; }
+.ratio > picture img { width: 100%; height: 100%; }
+.foto-cuadrada > picture, .foto-retrato > picture { display: block; width: 100%; height: 100%; }
+.marco-producto picture { display: block; width: 100%; height: 100%; }
+.marco-disco picture, .portada-album picture, .portada-disco picture { display: block; width: 100%; }

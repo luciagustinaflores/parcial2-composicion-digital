@@ -5,552 +5,705 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Merch — Louis Tomlinson</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
-        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="./styles/style.css">
-    <link rel="stylesheet" href="./styles/merch-style.css">
+    <link rel="stylesheet" href="styles/style.css">
 </head>
 
 <body>
 
-    <!-- NAVBAR -->
-    <div class="site-header">
-        <nav id="navbar" class="navbar navbar-expand-lg navbar-dark pt-4 position-relative">
-            <div class="container-fluid px-3 px-md-5 flex-nowrap">
+    <!-- BARRA DE NAVEGACIÓN (Bootstrap navbar + collapse) -->
+    <div class="barra-navegacion">
+        <nav id="barra-nav" class="navbar navbar-expand-lg navbar-dark pt-4 position-relative">
+            <div class="container-fluid px-3 px-lg-5 flex-nowrap">
 
-                <a class="navbar-brand m-0" href="index.html" aria-label="Inicio">
-                    <div class="logo-placeholder"><img src="./assets/imagenes/home-icon.svg" alt=""></div>
-                </a>
-
-                <a class="nav-domain text-decoration-none position-absolute start-50 translate-middle-x"
-                    href="index.html">
+                <a class="nombre-sitio text-decoration-none position-absolute start-50 translate-middle-x" href="index.html">
                     LOUIS-TOMLINSON.COM
                 </a>
 
                 <button class="navbar-toggler border-0 ms-auto" type="button" data-bs-toggle="collapse"
-                    data-bs-target="#menuNavegacion" aria-controls="menuNavegacion" aria-expanded="false"
+                    data-bs-target="#menu-navegacion" aria-controls="menu-navegacion" aria-expanded="false"
                     aria-label="Abrir menú">
-                    <span class="custom-toggler-icon d-flex flex-column gap-1">
+                    <span class="icono-menu d-flex flex-column gap-1">
                         <span></span><span></span><span></span>
                     </span>
                 </button>
 
-                <div class="collapse navbar-collapse" id="menuNavegacion">
+                <div class="collapse navbar-collapse" id="menu-navegacion">
                     <ul class="navbar-nav gap-lg-3 pt-3 pt-lg-0">
-                        <li class="nav-item"><a class="nav-link" href="index.html" target="_blank">Home</a></li>
-                        <li class="nav-item"><a class="nav-link" href="music.html" target="_blank">Music</a></li>
+                        <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+                        <li class="nav-item"><a class="nav-link" href="music.html">Música</a></li>
                         <li class="nav-item"><a class="nav-link active" href="merch.html">Merch</a></li>
-                        <li class="nav-item"><a class="nav-link" href="tickets.html" target="_blank">Tour</a></li>
-                        <li class="nav-item"><a class="nav-link" href="index.html#contact" target="_blank">Contact</a>
-                        </li>
+                        <li class="nav-item"><a class="nav-link" href="tickets.html">Tour</a></li>
+                        <li class="nav-item"><a class="nav-link" href="index.html#contacto">Contacto</a></li>
                     </ul>
                 </div>
 
             </div>
         </nav>
-        <div class="nav-divider mx-auto"></div>
+        <div class="divisor-nav mx-auto"></div>
     </div>
 
-    <!-- HERO -->
-    <header class="merch-hero position-relative">
-        <img src="./assets/imagenes/cover-merch-mobile.png" alt="Official Store" class="merch-hero-img d-block d-md-none">
-        <img src="./assets/imagenes/cover-merch-desktop.png" alt="Official Store" class="merch-hero-img d-none d-md-block">
-        <div class="merch-hero-overlay">
-            <h1 class="merch-title">Merch</h1>
-            <p class="merch-eyebrow m-0">Official Store</p>
+    <!-- PORTADA TIENDA -->
+    <header id="inicio" class="portada-tienda position-relative">
+        <picture><source media="(min-width: 570px)" srcset="assets/imagenes/cover-merch-desktop.png"><img src="assets/imagenes/cover-merch-mobile.png" alt="Tienda Oficial" class="imagen-portada-tienda"></picture>
+        <div class="overlay-portada-tienda">
+            <h1 class="titulo-tienda">Merch</h1>
+            <p class="sobretitulo-tienda m-0">Tienda Oficial</p>
         </div>
     </header>
 
-    <!-- TIENDA -->
-    <section class="merch-section container-fluid px-3 px-md-5 py-4">
-
-        <div class="merch-tabs mb-4">
-            <button class="merch-tab active" type="button" data-filter="all">All</button>
-            <button class="merch-tab" type="button" data-filter="tour">Tour</button>
-            <button class="merch-tab" type="button" data-filter="hdigh">HDIGH?</button>
-            <button class="merch-tab" type="button" data-filter="420">420</button>
-        </div>
-
-        <div class="merch-grid" id="merchGrid">
-
-            <!-- TOUR -->
-            <article class="merch-card" data-line="tour">
-                <div class="merch-img-wrap">
-                    <span class="merch-badge merch-badge-bestseller">bestseller</span>
-                    <picture class="merch-img-front">
-                        <source media="(min-width: 700px)" srcset="./assets/imagenes/tour/blackhoodie-1-desktop.png">
-                        <img src="./assets/imagenes/tour/blackhoodie-1-mobile.png" alt="Tour Item 01">
-                    </picture>
-                    <picture class="merch-img-back">
-                        <source media="(min-width: 700px)" srcset="./assets/imagenes/tour/blackhoodie-2-desktop.png">
-                        <img src="./assets/imagenes/tour/blackhoodie-2-mobile.png" alt="Tour Item 01 (dorso)">
-                    </picture>
-                </div>
-                <div class="merch-meta">
-                    <span class="merch-name">Tour Black Hoodie</span>
-                    <span class="merch-price">$50</span>
-                </div>
-                <button class="merch-add" type="button"><i class="fa-solid fa-plus"></i> Add to cart</button>
-            </article>
-            <article class="merch-card" data-line="tour">
-                <div class="merch-img-wrap">
-                    <span class="merch-badge merch-badge-new">new</span>
-                    <picture class="merch-img-front">
-                        <source media="(min-width: 700px)" srcset="./assets/imagenes/tour/bluehat-1-desktop.png">
-                        <img src="./assets/imagenes/tour/bluehat-1-mobile.png" alt="Tour Blue Cap">
-                    </picture>
-                    <picture class="merch-img-back">
-                        <source media="(min-width: 700px)" srcset="./assets/imagenes/tour/bluehat-2-desktop.png">
-                        <img src="./assets/imagenes/tour/bluehat-2-mobile.png" alt="Tour Blue Cap (back)">
-                    </picture>
-                </div>
-                <div class="merch-meta">
-                    <span class="merch-name">Tour Blue Cap</span>
-                    <span class="merch-price">$35</span>
-                </div>
-                <button class="merch-add" type="button"><i class="fa-solid fa-plus"></i> Add to cart</button>
-            </article>
-            <article class="merch-card" data-line="tour">
-                <div class="merch-img-wrap">
-                    <picture class="merch-img-front">
-                        <source media="(min-width: 700px)" srcset="./assets/imagenes/tour/cigarrera-desktop.png">
-                        <img src="./assets/imagenes/tour/cigarrera-mobile.png" alt="Keepsake Tin">
-                    </picture>
-                </div>
-                <div class="merch-meta">
-                    <span class="merch-name">Keepsake Tin</span>
-                    <span class="merch-price">$12</span>
-                </div>
-                <button class="merch-add" type="button"><i class="fa-solid fa-plus"></i> Add to cart</button>
-            </article>
-            <article class="merch-card" data-line="tour">
-                <div class="merch-img-wrap">
-                    <picture class="merch-img-front">
-                        <source media="(min-width: 700px)" srcset="./assets/imagenes/tour/dogchain-desktop.png">
-                        <img src="./assets/imagenes/tour/dogchain-mobile.png" alt="Dogchain">
-                    </picture>
-                </div>
-                <div class="merch-meta">
-                    <span class="merch-name">Dogchain</span>
-                    <span class="merch-price">$15</span>
-                </div>
-                <button class="merch-add" type="button"><i class="fa-solid fa-plus"></i> Add to cart</button>
-            </article>
-            <article class="merch-card" data-line="tour">
-                <div class="merch-img-wrap">
-                    <picture class="merch-img-front">
-                        <source media="(min-width: 700px)" srcset="./assets/imagenes/tour/greyts-1-desktop.png">
-                        <img src="./assets/imagenes/tour/greyts-1-mobile.png" alt="Grey TS">
-                    </picture>
-                    <picture class="merch-img-back">
-                        <source media="(min-width: 700px)" srcset="./assets/imagenes/tour/greyts-2-desktop.png">
-                        <img src="./assets/imagenes/tour/greyts-2-mobile.png" alt="Grey TS (dorso)">
-                    </picture>
-                </div>
-                <div class="merch-meta">
-                    <span class="merch-name">Grey TS</span>
-                    <span class="merch-price">$35</span>
-                </div>
-                <button class="merch-add" type="button"><i class="fa-solid fa-plus"></i> Add to cart</button>
-            </article>
-            <article class="merch-card" data-line="tour">
-                <div class="merch-img-wrap">
-                    <picture class="merch-img-front">
-                        <source media="(min-width: 700px)" srcset="./assets/imagenes/tour/keychain-desktop.png">
-                        <img src="./assets/imagenes/tour/keychain-mobile.png" alt="Keychain">
-                    </picture>
-                </div>
-                <div class="merch-meta">
-                    <span class="merch-name">Keychain</span>
-                    <span class="merch-price">$20</span>
-                </div>
-                <button class="merch-add" type="button"><i class="fa-solid fa-plus"></i> Add to cart</button>
-            </article>
-            <article class="merch-card" data-line="tour">
-                <div class="merch-img-wrap">
-                    <picture class="merch-img-front">
-                        <source media="(min-width: 700px)" srcset="./assets/imagenes/tour/orangets-1-desktop.png">
-                        <img src="./assets/imagenes/tour/orangets-1-mobile.png" alt="Orange TS">
-                    </picture>
-                    <picture class="merch-img-back">
-                        <source media="(min-width: 700px)" srcset="./assets/imagenes/tour/orangets-2-desktop.png">
-                        <img src="./assets/imagenes/tour/orangets-2-mobile.png" alt="Orange TS">
-                    </picture>
-                </div>
-                <div class="merch-meta">
-                    <span class="merch-name">Orange TS</span>
-                    <span class="merch-price">$35</span>
-                </div>
-                <button class="merch-add" type="button"><i class="fa-solid fa-plus"></i> Add to cart</button>
-            </article>
-            <article class="merch-card" data-line="tour">
-                <div class="merch-img-wrap">
-                    <picture class="merch-img-front">
-                        <source media="(min-width: 700px)" srcset="./assets/imagenes/tour/poster-desktop.png">
-                        <img src="./assets/imagenes/tour/poster-mobile.png" alt="Tour Poster">
-                    </picture>
-                </div>
-                <div class="merch-meta">
-                    <span class="merch-name">Tour Poster</span>
-                    <span class="merch-price">$15</span>
-                </div>
-                <button class="merch-add" type="button"><i class="fa-solid fa-plus"></i> Add to cart</button>
-            </article>
-            <article class="merch-card" data-line="tour">
-                <div class="merch-img-wrap">
-                    <picture class="merch-img-front">
-                        <source media="(min-width: 700px)" srcset="./assets/imagenes/tour/totebag-desktop.png">
-                        <img src="./assets/imagenes/tour/totebag-mobile.png" alt="Tour Totebag">
-                    </picture>
-                </div>
-                <div class="merch-meta">
-                    <span class="merch-name">Tour Totebag</span>
-                    <span class="merch-price">$10</span>
-                </div>
-                <button class="merch-add" type="button"><i class="fa-solid fa-plus"></i> Add to cart</button>
-            </article>
-            <article class="merch-card" data-line="tour">
-                <div class="merch-img-wrap">
-                    <picture class="merch-img-front">
-                        <source media="(min-width: 700px)" srcset="./assets/imagenes/tour/whitehoodie-tour-1-desktop.png">
-                        <img src="./assets/imagenes/tour/whitehoodie-tour-1-mobile.png" alt="Tour White Hoodie">
-                    </picture>
-                    <picture class="merch-img-back">
-                        <source media="(min-width: 700px)" srcset="./assets/imagenes/tour/whitehoodie-tour-2-desktop.png">
-                        <img src="./assets/imagenes/tour/whitehoodie-tour-2-mobile.png" alt="Tour White Hoodie (dorso)">
-                    </picture>
-                </div>
-                <div class="merch-meta">
-                    <span class="merch-name">Tour White Hoodie</span>
-                    <span class="merch-price">$50</span>
-                </div>
-                <button class="merch-add" type="button"><i class="fa-solid fa-plus"></i> Add to cart</button>
-            </article>
-            <article class="merch-card" data-line="tour">
-                <div class="merch-img-wrap">
-                    <picture class="merch-img-front">
-                        <source media="(min-width: 700px)" srcset="./assets/imagenes/tour/whitehoodie2-1-desktop.png">
-                        <img src="./assets/imagenes/tour/whitehoodie2-1-mobile.png" alt="Tour White Hoodie">
-                    </picture>
-                    <picture class="merch-img-back">
-                        <source media="(min-width: 700px)" srcset="./assets/imagenes/tour/whitehoodie2-2-desktop.png">
-                        <img src="./assets/imagenes/tour/whitehoodie2-2-mobile.png" alt="Tour White Hoodie">
-                    </picture>
-                </div>
-                <div class="merch-meta">
-                    <span class="merch-name">Tour White Hoodie</span>
-                    <span class="merch-price">$50</span>
-                </div>
-                <button class="merch-add" type="button"><i class="fa-solid fa-plus"></i> Add to cart</button>
-            </article>
-            <article class="merch-card" data-line="tour">
-                <div class="merch-img-wrap">
-                    <picture class="merch-img-front">
-                        <source media="(min-width: 700px)" srcset="./assets/imagenes/tour/yellowringer-1-desktop.png">
-                        <img src="./assets/imagenes/tour/yellowringer-1-mobile.png" alt="Tour Yellow Ringer TS">
-                    </picture>
-                    <picture class="merch-img-back">
-                        <source media="(min-width: 700px)" srcset="./assets/imagenes/tour/yellowringer-2-desktop.png">
-                        <img src="./assets/imagenes/tour/yellowringer-2-mobile.png" alt="Tour Yellow Ringer TS (dorso)">
-                    </picture>
-                </div>
-                <div class="merch-meta">
-                    <span class="merch-name">Tour Yellow Ringer TS</span>
-                    <span class="merch-price">$35</span>
-                </div>
-                <button class="merch-add" type="button"><i class="fa-solid fa-plus"></i> Add to cart</button>
-            </article>
-            <article class="merch-card" data-line="tour">
-                <div class="merch-img-wrap">
-                    <picture class="merch-img-front">
-                        <source media="(min-width: 700px)" srcset="./assets/imagenes/tour/yellowts-1-desktop.png">
-                        <img src="./assets/imagenes/tour/yellowts-1-mobile.png" alt="Tour Yellow TS">
-                    </picture>
-                    <picture class="merch-img-back">
-                        <source media="(min-width: 700px)" srcset="./assets/imagenes/tour/yellowts-2-desktop.png">
-                        <img src="./assets/imagenes/tour/yellowts-2-mobile.png" alt="Tour Yellow TS (dorso)">
-                    </picture>
-                </div>
-                <div class="merch-meta">
-                    <span class="merch-name">Tour Yellow TS</span>
-                    <span class="merch-price">$35</span>
-                </div>
-                <button class="merch-add" type="button"><i class="fa-solid fa-plus"></i> Add to cart</button>
-            </article>
-
-            <!-- ===== HDIGH ===== -->
-            <article class="merch-card" data-line="hdigh">
-                <div class="merch-img-wrap">
-                    <span class="merch-badge merch-badge-new">new</span>
-                    <picture class="merch-img-front">
-                        <source media="(min-width: 700px)" srcset="./assets/imagenes/hdigh/beigehoodie-front-desktop.png">
-                        <img src="./assets/imagenes/hdigh/beigehoodie-front-mobile.png" alt="HDIGH Beige Hoodie">
-                    </picture>
-                    <picture class="merch-img-back">
-                        <source media="(min-width: 700px)" srcset="./assets/imagenes/hdigh/beigehoodie-back-desktop.png">
-                        <img src="./assets/imagenes/hdigh/beigehoodie-back-mobile.png" alt="HDIGH Beige Hoodie (dorso)">
-                    </picture>
-                </div>
-                <div class="merch-meta">
-                    <span class="merch-name">HDIGH Beige Hoodie</span>
-                    <span class="merch-price">$55</span>
-                </div>
-                <button class="merch-add" type="button"><i class="fa-solid fa-plus"></i> Add to cart</button>
-            </article>
-            <article class="merch-card" data-line="hdigh">
-                <div class="merch-img-wrap">
-                    <picture class="merch-img-front">
-                        <source media="(min-width: 700px)" srcset="./assets/imagenes/hdigh/blacksweat-front-desktop.png">
-                        <img src="./assets/imagenes/hdigh/blacksweat-front-mobile.png" alt="HDIGH Black Sweatshirt">
-                    </picture>
-                    <picture class="merch-img-back">
-                        <source media="(min-width: 700px)" srcset="./assets/imagenes/hdigh/blacksweat-back-desktop.png">
-                        <img src="./assets/imagenes/hdigh/blacksweat-back-mobile.png" alt="HDIGH Black Sweatshirt (dorso)">
-                    </picture>
-                </div>
-                <div class="merch-meta">
-                    <span class="merch-name">HDIGH Black Sweatshirt</span>
-                    <span class="merch-price">$30</span>
-                </div>
-                <button class="merch-add" type="button"><i class="fa-solid fa-plus"></i> Add to cart</button>
-            </article>
-            <article class="merch-card" data-line="hdigh">
-                <div class="merch-img-wrap">
-                    <picture class="merch-img-front">
-                        <source media="(min-width: 700px)" srcset="./assets/imagenes/hdigh/blackts1-front-desktop.png">
-                        <img src="./assets/imagenes/hdigh/blackts1-front-mobile.png" alt="HDIGH Black TS">
-                    </picture>
-                    <picture class="merch-img-back">
-                        <source media="(min-width: 700px)" srcset="./assets/imagenes/hdigh/blackts1-back-desktop.png">
-                        <img src="./assets/imagenes/hdigh/blackts1-back-mobile.png" alt="HDIGH Black TS(dorso)">
-                    </picture>
-                </div>
-                <div class="merch-meta">
-                    <span class="merch-name">HDIGH Black TS</span>
-                    <span class="merch-price">$28</span>
-                </div>
-                <button class="merch-add" type="button"><i class="fa-solid fa-plus"></i> Add to cart</button>
-            </article>
-            <article class="merch-card" data-line="hdigh">
-                <div class="merch-img-wrap">
-                    <picture class="merch-img-front">
-                        <source media="(min-width: 700px)" srcset="./assets/imagenes/hdigh/lemonadehoodie-front-desktop.png">
-                        <img src="./assets/imagenes/hdigh/lemonadehoodie-front-mobile.png" alt="HDIGH Lemonade Hoodie">
-                    </picture>
-                    <picture class="merch-img-back">
-                        <source media="(min-width: 700px)" srcset="./assets/imagenes/hdigh/lemonadehoodie-back-desktop.png">
-                        <img src="./assets/imagenes/hdigh/lemonadehoodie-back-mobile.png" alt="HDIGH Lemonade Hoodie (dorso)">
-                    </picture>
-                </div>
-                <div class="merch-meta">
-                    <span class="merch-name">HDIGH Lemonade Hoodie</span>
-                    <span class="merch-price">$70</span>
-                </div>
-                <button class="merch-add" type="button"><i class="fa-solid fa-plus"></i> Add to cart</button>
-            </article>
-            <article class="merch-card" data-line="hdigh">
-                <div class="merch-img-wrap">
-                    <picture class="merch-img-front">
-                        <source media="(min-width: 700px)" srcset="./assets/imagenes/hdigh/lemonadets-front-desktop.png">
-                        <img src="./assets/imagenes/hdigh/lemonadets-front-mobile.png" alt="HDIGH Lemonade TS">
-                    </picture>
-                    <picture class="merch-img-back">
-                        <source media="(min-width: 700px)" srcset="./assets/imagenes/hdigh/lemonadets-back-desktop.png">
-                        <img src="./assets/imagenes/hdigh/lemonadets-back-mobile.png" alt="HDIGH Lemonade TS (dorso)">
-                    </picture>
-                </div>
-                <div class="merch-meta">
-                    <span class="merch-name">HDIGH Lemonade TS</span>
-                    <span class="merch-price">$30</span>
-                </div>
-                <button class="merch-add" type="button"><i class="fa-solid fa-plus"></i> Add to cart</button>
-            </article>
-            <article class="merch-card" data-line="hdigh">
-                <div class="merch-img-wrap">
-                    <picture class="merch-img-front">
-                        <source media="(min-width: 700px)" srcset="./assets/imagenes/hdigh/palaceshoodie-front-desktop.png">
-                        <img src="./assets/imagenes/hdigh/palaceshoodie-front-mobile.png" alt="HDIGH Places Hoodie">
-                    </picture>
-                    <picture class="merch-img-back">
-                        <source media="(min-width: 700px)" srcset="./assets/imagenes/hdigh/palaceshoodie-back-desktop.png">
-                        <img src="./assets/imagenes/hdigh/palaceshoodie-back-mobile.png" alt="HDIGH Places Hoodie (dorso)">
-                    </picture>
-                </div>
-                <div class="merch-meta">
-                    <span class="merch-name">HDIGH Places Hoodie</span>
-                    <span class="merch-price">$80</span>
-                </div>
-                <button class="merch-add" type="button"><i class="fa-solid fa-plus"></i> Add to cart</button>
-            </article>
-            <article class="merch-card" data-line="hdigh">
-                <div class="merch-img-wrap">
-                    <picture class="merch-img-front">
-                        <source media="(min-width: 700px)" srcset="./assets/imagenes/hdigh/pinkts-front-desktop.png">
-                        <img src="./assets/imagenes/hdigh/pinkts-front-mobile.png" alt="HDIGH Pink TS">
-                    </picture>
-                    <picture class="merch-img-back">
-                        <source media="(min-width: 700px)" srcset="./assets/imagenes/hdigh/pinkts-back-desktop.png">
-                        <img src="./assets/imagenes/hdigh/pinkts-back-mobile.png" alt="HDIGH Pink TS (dorso)">
-                    </picture>
-                </div>
-                <div class="merch-meta">
-                    <span class="merch-name">HDIGH Pink TS</span>
-                    <span class="merch-price">$28</span>
-                </div>
-                <button class="merch-add" type="button"><i class="fa-solid fa-plus"></i> Add to cart</button>
-            </article>
-            <article class="merch-card" data-line="hdigh">
-                <div class="merch-img-wrap">
-                    <picture class="merch-img-front">
-                        <source media="(min-width: 700px)" srcset="./assets/imagenes/hdigh/yellowhoodie-front-desktop.png">
-                        <img src="./assets/imagenes/hdigh/yellowhoodie-front-mobile.png" alt="HDIGH Yellow Hoodie">
-                    </picture>
-                    <picture class="merch-img-back">
-                        <source media="(min-width: 700px)" srcset="./assets/imagenes/hdigh/yellowhoodie-back-desktop.png">
-                        <img src="./assets/imagenes/hdigh/yellowhoodie-back-mobile.png" alt="HDIGH Yellow Hoodie (dorso)">
-                    </picture>
-                </div>
-                <div class="merch-meta">
-                    <span class="merch-name">HDIGH Yellow Hoodie</span>
-                    <span class="merch-price">$50</span>
-                </div>
-                <button class="merch-add" type="button"><i class="fa-solid fa-plus"></i> Add to cart</button>
-            </article>
-
-            <!-- ===== 420 ===== -->
-            <article class="merch-card" data-line="420">
-                <div class="merch-img-wrap">
-                    <span class="merch-badge merch-badge-limited">limited</span>
-                    <picture class="merch-img-front">
-                        <source media="(min-width: 700px)" srcset="./assets/imagenes/420/420cenicero-desktop.png">
-                        <img src="./assets/imagenes/420/420cenicero-mobile.png" alt="420 Trinket Dish">
-                    </picture>
-                </div>
-                <div class="merch-meta">
-                    <span class="merch-name">420 Trinket Dish</span>
-                    <span class="merch-price">$28</span>
-                </div>
-                <button class="merch-add" type="button"><i class="fa-solid fa-plus"></i> Add to cart</button>
-            </article>
-            <article class="merch-card" data-line="420">
-                <div class="merch-img-wrap">
-                    <picture class="merch-img-front">
-                        <source media="(min-width: 700px)" srcset="./assets/imagenes/420/420greyhat-front-desktop.png">
-                        <img src="./assets/imagenes/420/420greyhat-front-mobile.png" alt="420 Grey Cap">
-                    </picture>
-                    <picture class="merch-img-back">
-                        <source media="(min-width: 700px)" srcset="./assets/imagenes/420/420greyhat-back-desktop.png">
-                        <img src="./assets/imagenes/420/420greyhat-back-mobile.png" alt="420 Grey Cap (dorso)">
-                    </picture>
-                </div>
-                <div class="merch-meta">
-                    <span class="merch-name">420 Grey Cap</span>
-                    <span class="merch-price">$28</span>
-                </div>
-                <button class="merch-add" type="button"><i class="fa-solid fa-plus"></i> Add to cart</button>
-            </article>
-            <article class="merch-card" data-line="420">
-                <div class="merch-img-wrap">
-                    <picture class="merch-img-front">
-                        <source media="(min-width: 700px)" srcset="./assets/imagenes/420/420hoodielb-front-desktop.png">
-                        <img src="./assets/imagenes/420/420hoodielb-front-mobile.png" alt="420 Light Blue Hoodie">
-                    </picture>
-                    <picture class="merch-img-back">
-                        <source media="(min-width: 700px)" srcset="./assets/imagenes/420/420hoodielb-back-desktop.png">
-                        <img src="./assets/imagenes/420/420hoodielb-back-mobile.png" alt="420 Light Blue Hoodie (dorso)">
-                    </picture>
-                </div>
-                <div class="merch-meta">
-                    <span class="merch-name">420 Light Blue Hoodie</span>
-                    <span class="merch-price">$65</span>
-                </div>
-                <button class="merch-add" type="button"><i class="fa-solid fa-plus"></i> Add to cart</button>
-            </article>
-            <article class="merch-card" data-line="420">
-                <div class="merch-img-wrap">
-                    <picture class="merch-img-front">
-                        <source media="(min-width: 700px)" srcset="./assets/imagenes/420/420orangeringer-front-desktop.png">
-                        <img src="./assets/imagenes/420/420orangeringer-front-mobile.png" alt="420 Orange Ringer TS">
-                    </picture>
-                    <picture class="merch-img-back">
-                        <source media="(min-width: 700px)" srcset="./assets/imagenes/420/420orangeringer-back-desktop.png">
-                        <img src="./assets/imagenes/420/420orangeringer-back-mobile.png" alt="420 Orange Ringer TS (dorso)">
-                    </picture>
-                </div>
-                <div class="merch-meta">
-                    <span class="merch-name">420 Orange Ringer TS</span>
-                    <span class="merch-price">$35</span>
-                </div>
-                <button class="merch-add" type="button"><i class="fa-solid fa-plus"></i> Add to cart</button>
-            </article>
-            <article class="merch-card" data-line="420">
-                <div class="merch-img-wrap">
-                    <picture class="merch-img-front">
-                        <source media="(min-width: 700px)" srcset="./assets/imagenes/420/420poster-desktop.png">
-                        <img src="./assets/imagenes/420/420poster-mobile.png" alt="420 Poster">
-                    </picture>
-                </div>
-                <div class="merch-meta">
-                    <span class="merch-name">420 Poster</span>
-                    <span class="merch-price">$21</span>
-                </div>
-                <button class="merch-add" type="button"><i class="fa-solid fa-plus"></i> Add to cart</button>
-            </article>
-            <article class="merch-card" data-line="420">
-                <div class="merch-img-wrap">
-                    <picture class="merch-img-front">
-                        <source media="(min-width: 700px)" srcset="./assets/imagenes/420/420rug-desktop.png">
-                        <img src="./assets/imagenes/420/420rug-mobile.png" alt="420 Rug">
-                    </picture>
-                </div>
-                <div class="merch-meta">
-                    <span class="merch-name">420 Rug</span>
-                    <span class="merch-price">$28</span>
-                </div>
-                <button class="merch-add" type="button"><i class="fa-solid fa-plus"></i> Add to cart</button>
-            </article>
-            <article class="merch-card" data-line="420">
-                <div class="merch-img-wrap">
-                    <picture class="merch-img-front">
-                        <source media="(min-width: 700px)" srcset="./assets/imagenes/420/420whitesweat-front-desktop.png">
-                        <img src="./assets/imagenes/420/420whitesweat-front-mobile.png" alt="420 White Sweatshirt">
-                    </picture>
-                    <picture class="merch-img-back">
-                        <source media="(min-width: 700px)" srcset="./assets/imagenes/420/420whitesweat-back-desktop.png">
-                        <img src="./assets/imagenes/420/420whitesweat-back-mobile.png" alt="420 White Sweatshirt (dorso)">
-                    </picture>
-                </div>
-                <div class="merch-meta">
-                    <span class="merch-name">420 White Sweatshirt</span>
-                    <span class="merch-price">$50</span>
-                </div>
-                <button class="merch-add" type="button"><i class="fa-solid fa-plus"></i> Add to cart</button>
-            </article>
+    <!-- PRODUCTOS (pestañas Bootstrap = filtro sin JS propio) -->
+    <section class="seccion-productos container-fluid px-3 px-lg-5 py-4">
+        <ul class="nav pestanias-merch mb-4" role="tablist">
+            <li class="nav-item" role="presentation"><button class="nav-link active" id="tab-todos" data-bs-toggle="tab" data-bs-target="#panel-todos" type="button" role="tab" aria-controls="panel-todos" aria-selected="true">Todos</button></li>
+            <li class="nav-item" role="presentation"><button class="nav-link" id="tab-tour" data-bs-toggle="tab" data-bs-target="#panel-tour" type="button" role="tab" aria-controls="panel-tour" aria-selected="false">Tour</button></li>
+            <li class="nav-item" role="presentation"><button class="nav-link" id="tab-hdigh" data-bs-toggle="tab" data-bs-target="#panel-hdigh" type="button" role="tab" aria-controls="panel-hdigh" aria-selected="false">HDIGH?</button></li>
+            <li class="nav-item" role="presentation"><button class="nav-link" id="tab-420" data-bs-toggle="tab" data-bs-target="#panel-420" type="button" role="tab" aria-controls="panel-420" aria-selected="false">420</button></li>
+        </ul>
+        <div class="tab-content">
+            <div class="tab-pane fade show active" id="panel-todos" role="tabpanel" aria-labelledby="tab-todos">
+                <div class="grilla-merch row row-cols-2 row-cols-sm-3 row-cols-lg-4 g-3 g-lg-4">
+                <article class="tarjeta-merch col" data-line="tour">
+                    <div class="marco-merch">
+                    <p class="etiqueta-merch etiqueta-masvendido m-0">más vendido</p>
+                        <picture class="merch-frente"><source media="(min-width: 570px)" srcset="assets/imagenes/tour/blackhoodie-1-desktop.png"><img src="assets/imagenes/tour/blackhoodie-1-mobile.png" alt="Buzo Negro Tour"></picture>
+                    <picture class="merch-dorso"><source media="(min-width: 570px)" srcset="assets/imagenes/tour/blackhoodie-2-desktop.png"><img src="assets/imagenes/tour/blackhoodie-2-mobile.png" alt="Buzo Negro Tour (dorso)"></picture>
+                    </div>
+                    <div class="meta-merch">
+                        <p class="nombre-merch m-0">Buzo Negro Tour</p>
+                        <p class="precio-merch m-0">$50</p>
+                    </div>
+                    <button class="boton-agregar" type="button"><i class="fa-solid fa-plus"></i> Agregar</button>
+                </article>
+                <article class="tarjeta-merch col" data-line="tour">
+                    <div class="marco-merch">
+                    <p class="etiqueta-merch etiqueta-nuevo m-0">nuevo</p>
+                        <picture class="merch-frente"><source media="(min-width: 570px)" srcset="assets/imagenes/tour/bluehat-1-desktop.png"><img src="assets/imagenes/tour/bluehat-1-mobile.png" alt="Gorra Azul Tour"></picture>
+                    <picture class="merch-dorso"><source media="(min-width: 570px)" srcset="assets/imagenes/tour/bluehat-2-desktop.png"><img src="assets/imagenes/tour/bluehat-2-mobile.png" alt="Gorra Azul Tour (dorso)"></picture>
+                    </div>
+                    <div class="meta-merch">
+                        <p class="nombre-merch m-0">Gorra Azul Tour</p>
+                        <p class="precio-merch m-0">$35</p>
+                    </div>
+                    <button class="boton-agregar" type="button"><i class="fa-solid fa-plus"></i> Agregar</button>
+                </article>
+                <article class="tarjeta-merch col" data-line="tour">
+                    <div class="marco-merch">
+                        <picture class="merch-frente"><source media="(min-width: 570px)" srcset="assets/imagenes/tour/cigarrera-desktop.png"><img src="assets/imagenes/tour/cigarrera-mobile.png" alt="Lata Souvenir"></picture>
+                    </div>
+                    <div class="meta-merch">
+                        <p class="nombre-merch m-0">Lata Souvenir</p>
+                        <p class="precio-merch m-0">$12</p>
+                    </div>
+                    <button class="boton-agregar" type="button"><i class="fa-solid fa-plus"></i> Agregar</button>
+                </article>
+                <article class="tarjeta-merch col" data-line="tour">
+                    <div class="marco-merch">
+                        <picture class="merch-frente"><source media="(min-width: 570px)" srcset="assets/imagenes/tour/dogchain-desktop.png"><img src="assets/imagenes/tour/dogchain-mobile.png" alt="Cadena Tour"></picture>
+                    </div>
+                    <div class="meta-merch">
+                        <p class="nombre-merch m-0">Cadena Tour</p>
+                        <p class="precio-merch m-0">$15</p>
+                    </div>
+                    <button class="boton-agregar" type="button"><i class="fa-solid fa-plus"></i> Agregar</button>
+                </article>
+                <article class="tarjeta-merch col" data-line="tour">
+                    <div class="marco-merch">
+                        <picture class="merch-frente"><source media="(min-width: 570px)" srcset="assets/imagenes/tour/greyts-1-desktop.png"><img src="assets/imagenes/tour/greyts-1-mobile.png" alt="Remera Gris Tour"></picture>
+                    <picture class="merch-dorso"><source media="(min-width: 570px)" srcset="assets/imagenes/tour/greyts-2-desktop.png"><img src="assets/imagenes/tour/greyts-2-mobile.png" alt="Remera Gris Tour (dorso)"></picture>
+                    </div>
+                    <div class="meta-merch">
+                        <p class="nombre-merch m-0">Remera Gris Tour</p>
+                        <p class="precio-merch m-0">$35</p>
+                    </div>
+                    <button class="boton-agregar" type="button"><i class="fa-solid fa-plus"></i> Agregar</button>
+                </article>
+                <article class="tarjeta-merch col" data-line="tour">
+                    <div class="marco-merch">
+                        <picture class="merch-frente"><source media="(min-width: 570px)" srcset="assets/imagenes/tour/keychain-desktop.png"><img src="assets/imagenes/tour/keychain-mobile.png" alt="Llavero Tour"></picture>
+                    </div>
+                    <div class="meta-merch">
+                        <p class="nombre-merch m-0">Llavero Tour</p>
+                        <p class="precio-merch m-0">$20</p>
+                    </div>
+                    <button class="boton-agregar" type="button"><i class="fa-solid fa-plus"></i> Agregar</button>
+                </article>
+                <article class="tarjeta-merch col" data-line="tour">
+                    <div class="marco-merch">
+                        <picture class="merch-frente"><source media="(min-width: 570px)" srcset="assets/imagenes/tour/orangets-1-desktop.png"><img src="assets/imagenes/tour/orangets-1-mobile.png" alt="Remera Naranja Tour"></picture>
+                    <picture class="merch-dorso"><source media="(min-width: 570px)" srcset="assets/imagenes/tour/orangets-2-desktop.png"><img src="assets/imagenes/tour/orangets-2-mobile.png" alt="Remera Naranja Tour (dorso)"></picture>
+                    </div>
+                    <div class="meta-merch">
+                        <p class="nombre-merch m-0">Remera Naranja Tour</p>
+                        <p class="precio-merch m-0">$35</p>
+                    </div>
+                    <button class="boton-agregar" type="button"><i class="fa-solid fa-plus"></i> Agregar</button>
+                </article>
+                <article class="tarjeta-merch col" data-line="tour">
+                    <div class="marco-merch">
+                        <picture class="merch-frente"><source media="(min-width: 570px)" srcset="assets/imagenes/tour/poster-desktop.png"><img src="assets/imagenes/tour/poster-mobile.png" alt="Póster Tour"></picture>
+                    </div>
+                    <div class="meta-merch">
+                        <p class="nombre-merch m-0">Póster Tour</p>
+                        <p class="precio-merch m-0">$15</p>
+                    </div>
+                    <button class="boton-agregar" type="button"><i class="fa-solid fa-plus"></i> Agregar</button>
+                </article>
+                <article class="tarjeta-merch col" data-line="tour">
+                    <div class="marco-merch">
+                        <picture class="merch-frente"><source media="(min-width: 570px)" srcset="assets/imagenes/tour/totebag-desktop.png"><img src="assets/imagenes/tour/totebag-mobile.png" alt="Bolso Tour"></picture>
+                    </div>
+                    <div class="meta-merch">
+                        <p class="nombre-merch m-0">Bolso Tour</p>
+                        <p class="precio-merch m-0">$10</p>
+                    </div>
+                    <button class="boton-agregar" type="button"><i class="fa-solid fa-plus"></i> Agregar</button>
+                </article>
+                <article class="tarjeta-merch col" data-line="tour">
+                    <div class="marco-merch">
+                        <picture class="merch-frente"><source media="(min-width: 570px)" srcset="assets/imagenes/tour/whitehoodie-tour-1-desktop.png"><img src="assets/imagenes/tour/whitehoodie-tour-1-mobile.png" alt="Buzo Blanco Tour"></picture>
+                    <picture class="merch-dorso"><source media="(min-width: 570px)" srcset="assets/imagenes/tour/whitehoodie-tour-2-desktop.png"><img src="assets/imagenes/tour/whitehoodie-tour-2-mobile.png" alt="Buzo Blanco Tour (dorso)"></picture>
+                    </div>
+                    <div class="meta-merch">
+                        <p class="nombre-merch m-0">Buzo Blanco Tour</p>
+                        <p class="precio-merch m-0">$50</p>
+                    </div>
+                    <button class="boton-agregar" type="button"><i class="fa-solid fa-plus"></i> Agregar</button>
+                </article>
+                <article class="tarjeta-merch col" data-line="tour">
+                    <div class="marco-merch">
+                        <picture class="merch-frente"><source media="(min-width: 570px)" srcset="assets/imagenes/tour/whitehoodie2-1-desktop.png"><img src="assets/imagenes/tour/whitehoodie2-1-mobile.png" alt="Buzo Blanco Tour"></picture>
+                    <picture class="merch-dorso"><source media="(min-width: 570px)" srcset="assets/imagenes/tour/whitehoodie2-2-desktop.png"><img src="assets/imagenes/tour/whitehoodie2-2-mobile.png" alt="Buzo Blanco Tour (dorso)"></picture>
+                    </div>
+                    <div class="meta-merch">
+                        <p class="nombre-merch m-0">Buzo Blanco Tour</p>
+                        <p class="precio-merch m-0">$50</p>
+                    </div>
+                    <button class="boton-agregar" type="button"><i class="fa-solid fa-plus"></i> Agregar</button>
+                </article>
+                <article class="tarjeta-merch col" data-line="tour">
+                    <div class="marco-merch">
+                        <picture class="merch-frente"><source media="(min-width: 570px)" srcset="assets/imagenes/tour/yellowringer-1-desktop.png"><img src="assets/imagenes/tour/yellowringer-1-mobile.png" alt="Remera Ringer Amarilla Tour"></picture>
+                    <picture class="merch-dorso"><source media="(min-width: 570px)" srcset="assets/imagenes/tour/yellowringer-2-desktop.png"><img src="assets/imagenes/tour/yellowringer-2-mobile.png" alt="Remera Ringer Amarilla Tour (dorso)"></picture>
+                    </div>
+                    <div class="meta-merch">
+                        <p class="nombre-merch m-0">Remera Ringer Amarilla Tour</p>
+                        <p class="precio-merch m-0">$35</p>
+                    </div>
+                    <button class="boton-agregar" type="button"><i class="fa-solid fa-plus"></i> Agregar</button>
+                </article>
+                <article class="tarjeta-merch col" data-line="tour">
+                    <div class="marco-merch">
+                        <picture class="merch-frente"><source media="(min-width: 570px)" srcset="assets/imagenes/tour/yellowts-1-desktop.png"><img src="assets/imagenes/tour/yellowts-1-mobile.png" alt="Remera Amarilla Tour"></picture>
+                    <picture class="merch-dorso"><source media="(min-width: 570px)" srcset="assets/imagenes/tour/yellowts-2-desktop.png"><img src="assets/imagenes/tour/yellowts-2-mobile.png" alt="Remera Amarilla Tour (dorso)"></picture>
+                    </div>
+                    <div class="meta-merch">
+                        <p class="nombre-merch m-0">Remera Amarilla Tour</p>
+                        <p class="precio-merch m-0">$35</p>
+                    </div>
+                    <button class="boton-agregar" type="button"><i class="fa-solid fa-plus"></i> Agregar</button>
+                </article>
+                <article class="tarjeta-merch col" data-line="hdigh">
+                    <div class="marco-merch">
+                    <p class="etiqueta-merch etiqueta-nuevo m-0">nuevo</p>
+                        <picture class="merch-frente"><source media="(min-width: 570px)" srcset="assets/imagenes/hdigh/beigehoodie-front-desktop.png"><img src="assets/imagenes/hdigh/beigehoodie-front-mobile.png" alt="Buzo Beige HDIGH"></picture>
+                    <picture class="merch-dorso"><source media="(min-width: 570px)" srcset="assets/imagenes/hdigh/beigehoodie-back-desktop.png"><img src="assets/imagenes/hdigh/beigehoodie-back-mobile.png" alt="Buzo Beige HDIGH (dorso)"></picture>
+                    </div>
+                    <div class="meta-merch">
+                        <p class="nombre-merch m-0">Buzo Beige HDIGH</p>
+                        <p class="precio-merch m-0">$55</p>
+                    </div>
+                    <button class="boton-agregar" type="button"><i class="fa-solid fa-plus"></i> Agregar</button>
+                </article>
+                <article class="tarjeta-merch col" data-line="hdigh">
+                    <div class="marco-merch">
+                        <picture class="merch-frente"><source media="(min-width: 570px)" srcset="assets/imagenes/hdigh/blacksweat-front-desktop.png"><img src="assets/imagenes/hdigh/blacksweat-front-mobile.png" alt="Buzo Negro HDIGH"></picture>
+                    <picture class="merch-dorso"><source media="(min-width: 570px)" srcset="assets/imagenes/hdigh/blacksweat-back-desktop.png"><img src="assets/imagenes/hdigh/blacksweat-back-mobile.png" alt="Buzo Negro HDIGH (dorso)"></picture>
+                    </div>
+                    <div class="meta-merch">
+                        <p class="nombre-merch m-0">Buzo Negro HDIGH</p>
+                        <p class="precio-merch m-0">$30</p>
+                    </div>
+                    <button class="boton-agregar" type="button"><i class="fa-solid fa-plus"></i> Agregar</button>
+                </article>
+                <article class="tarjeta-merch col" data-line="hdigh">
+                    <div class="marco-merch">
+                        <picture class="merch-frente"><source media="(min-width: 570px)" srcset="assets/imagenes/hdigh/blackts1-front-desktop.png"><img src="assets/imagenes/hdigh/blackts1-front-mobile.png" alt="Remera Negra HDIGH"></picture>
+                    <picture class="merch-dorso"><source media="(min-width: 570px)" srcset="assets/imagenes/hdigh/blackts1-back-desktop.png"><img src="assets/imagenes/hdigh/blackts1-back-mobile.png" alt="Remera Negra HDIGH (dorso)"></picture>
+                    </div>
+                    <div class="meta-merch">
+                        <p class="nombre-merch m-0">Remera Negra HDIGH</p>
+                        <p class="precio-merch m-0">$28</p>
+                    </div>
+                    <button class="boton-agregar" type="button"><i class="fa-solid fa-plus"></i> Agregar</button>
+                </article>
+                <article class="tarjeta-merch col" data-line="hdigh">
+                    <div class="marco-merch">
+                        <picture class="merch-frente"><source media="(min-width: 570px)" srcset="assets/imagenes/hdigh/lemonadehoodie-front-desktop.png"><img src="assets/imagenes/hdigh/lemonadehoodie-front-mobile.png" alt="Buzo Lemonade HDIGH"></picture>
+                    <picture class="merch-dorso"><source media="(min-width: 570px)" srcset="assets/imagenes/hdigh/lemonadehoodie-back-desktop.png"><img src="assets/imagenes/hdigh/lemonadehoodie-back-mobile.png" alt="Buzo Lemonade HDIGH (dorso)"></picture>
+                    </div>
+                    <div class="meta-merch">
+                        <p class="nombre-merch m-0">Buzo Lemonade HDIGH</p>
+                        <p class="precio-merch m-0">$70</p>
+                    </div>
+                    <button class="boton-agregar" type="button"><i class="fa-solid fa-plus"></i> Agregar</button>
+                </article>
+                <article class="tarjeta-merch col" data-line="hdigh">
+                    <div class="marco-merch">
+                        <picture class="merch-frente"><source media="(min-width: 570px)" srcset="assets/imagenes/hdigh/lemonadets-front-desktop.png"><img src="assets/imagenes/hdigh/lemonadets-front-mobile.png" alt="Remera Lemonade HDIGH"></picture>
+                    <picture class="merch-dorso"><source media="(min-width: 570px)" srcset="assets/imagenes/hdigh/lemonadets-back-desktop.png"><img src="assets/imagenes/hdigh/lemonadets-back-mobile.png" alt="Remera Lemonade HDIGH (dorso)"></picture>
+                    </div>
+                    <div class="meta-merch">
+                        <p class="nombre-merch m-0">Remera Lemonade HDIGH</p>
+                        <p class="precio-merch m-0">$30</p>
+                    </div>
+                    <button class="boton-agregar" type="button"><i class="fa-solid fa-plus"></i> Agregar</button>
+                </article>
+                <article class="tarjeta-merch col" data-line="hdigh">
+                    <div class="marco-merch">
+                        <picture class="merch-frente"><source media="(min-width: 570px)" srcset="assets/imagenes/hdigh/palaceshoodie-front-desktop.png"><img src="assets/imagenes/hdigh/palaceshoodie-front-mobile.png" alt="Buzo Places HDIGH"></picture>
+                    <picture class="merch-dorso"><source media="(min-width: 570px)" srcset="assets/imagenes/hdigh/palaceshoodie-back-desktop.png"><img src="assets/imagenes/hdigh/palaceshoodie-back-mobile.png" alt="Buzo Places HDIGH (dorso)"></picture>
+                    </div>
+                    <div class="meta-merch">
+                        <p class="nombre-merch m-0">Buzo Places HDIGH</p>
+                        <p class="precio-merch m-0">$80</p>
+                    </div>
+                    <button class="boton-agregar" type="button"><i class="fa-solid fa-plus"></i> Agregar</button>
+                </article>
+                <article class="tarjeta-merch col" data-line="hdigh">
+                    <div class="marco-merch">
+                        <picture class="merch-frente"><source media="(min-width: 570px)" srcset="assets/imagenes/hdigh/pinkts-front-desktop.png"><img src="assets/imagenes/hdigh/pinkts-front-mobile.png" alt="Remera Rosa HDIGH"></picture>
+                    <picture class="merch-dorso"><source media="(min-width: 570px)" srcset="assets/imagenes/hdigh/pinkts-back-desktop.png"><img src="assets/imagenes/hdigh/pinkts-back-mobile.png" alt="Remera Rosa HDIGH (dorso)"></picture>
+                    </div>
+                    <div class="meta-merch">
+                        <p class="nombre-merch m-0">Remera Rosa HDIGH</p>
+                        <p class="precio-merch m-0">$28</p>
+                    </div>
+                    <button class="boton-agregar" type="button"><i class="fa-solid fa-plus"></i> Agregar</button>
+                </article>
+                <article class="tarjeta-merch col" data-line="hdigh">
+                    <div class="marco-merch">
+                        <picture class="merch-frente"><source media="(min-width: 570px)" srcset="assets/imagenes/hdigh/yellowhoodie-front-desktop.png"><img src="assets/imagenes/hdigh/yellowhoodie-front-mobile.png" alt="Buzo Amarillo HDIGH"></picture>
+                    <picture class="merch-dorso"><source media="(min-width: 570px)" srcset="assets/imagenes/hdigh/yellowhoodie-back-desktop.png"><img src="assets/imagenes/hdigh/yellowhoodie-back-mobile.png" alt="Buzo Amarillo HDIGH (dorso)"></picture>
+                    </div>
+                    <div class="meta-merch">
+                        <p class="nombre-merch m-0">Buzo Amarillo HDIGH</p>
+                        <p class="precio-merch m-0">$50</p>
+                    </div>
+                    <button class="boton-agregar" type="button"><i class="fa-solid fa-plus"></i> Agregar</button>
+                </article>
+                <article class="tarjeta-merch col" data-line="420">
+                    <div class="marco-merch">
+                    <p class="etiqueta-merch etiqueta-limitado m-0">limitado</p>
+                        <picture class="merch-frente"><source media="(min-width: 570px)" srcset="assets/imagenes/420/420cenicero-desktop.png"><img src="assets/imagenes/420/420cenicero-mobile.png" alt="Bandeja 420"></picture>
+                    </div>
+                    <div class="meta-merch">
+                        <p class="nombre-merch m-0">Bandeja 420</p>
+                        <p class="precio-merch m-0">$28</p>
+                    </div>
+                    <button class="boton-agregar" type="button"><i class="fa-solid fa-plus"></i> Agregar</button>
+                </article>
+                <article class="tarjeta-merch col" data-line="420">
+                    <div class="marco-merch">
+                        <picture class="merch-frente"><source media="(min-width: 570px)" srcset="assets/imagenes/420/420greyhat-front-desktop.png"><img src="assets/imagenes/420/420greyhat-front-mobile.png" alt="Gorra Gris 420"></picture>
+                    <picture class="merch-dorso"><source media="(min-width: 570px)" srcset="assets/imagenes/420/420greyhat-back-desktop.png"><img src="assets/imagenes/420/420greyhat-back-mobile.png" alt="Gorra Gris 420 (dorso)"></picture>
+                    </div>
+                    <div class="meta-merch">
+                        <p class="nombre-merch m-0">Gorra Gris 420</p>
+                        <p class="precio-merch m-0">$28</p>
+                    </div>
+                    <button class="boton-agregar" type="button"><i class="fa-solid fa-plus"></i> Agregar</button>
+                </article>
+                <article class="tarjeta-merch col" data-line="420">
+                    <div class="marco-merch">
+                        <picture class="merch-frente"><source media="(min-width: 570px)" srcset="assets/imagenes/420/420hoodielb-front-desktop.png"><img src="assets/imagenes/420/420hoodielb-front-mobile.png" alt="Buzo Celeste 420"></picture>
+                    <picture class="merch-dorso"><source media="(min-width: 570px)" srcset="assets/imagenes/420/420hoodielb-back-desktop.png"><img src="assets/imagenes/420/420hoodielb-back-mobile.png" alt="Buzo Celeste 420 (dorso)"></picture>
+                    </div>
+                    <div class="meta-merch">
+                        <p class="nombre-merch m-0">Buzo Celeste 420</p>
+                        <p class="precio-merch m-0">$65</p>
+                    </div>
+                    <button class="boton-agregar" type="button"><i class="fa-solid fa-plus"></i> Agregar</button>
+                </article>
+                <article class="tarjeta-merch col" data-line="420">
+                    <div class="marco-merch">
+                        <picture class="merch-frente"><source media="(min-width: 570px)" srcset="assets/imagenes/420/420orangeringer-front-desktop.png"><img src="assets/imagenes/420/420orangeringer-front-mobile.png" alt="Remera Ringer Naranja 420"></picture>
+                    <picture class="merch-dorso"><source media="(min-width: 570px)" srcset="assets/imagenes/420/420orangeringer-back-desktop.png"><img src="assets/imagenes/420/420orangeringer-back-mobile.png" alt="Remera Ringer Naranja 420 (dorso)"></picture>
+                    </div>
+                    <div class="meta-merch">
+                        <p class="nombre-merch m-0">Remera Ringer Naranja 420</p>
+                        <p class="precio-merch m-0">$35</p>
+                    </div>
+                    <button class="boton-agregar" type="button"><i class="fa-solid fa-plus"></i> Agregar</button>
+                </article>
+                <article class="tarjeta-merch col" data-line="420">
+                    <div class="marco-merch">
+                        <picture class="merch-frente"><source media="(min-width: 570px)" srcset="assets/imagenes/420/420poster-desktop.png"><img src="assets/imagenes/420/420poster-mobile.png" alt="Póster 420"></picture>
+                    </div>
+                    <div class="meta-merch">
+                        <p class="nombre-merch m-0">Póster 420</p>
+                        <p class="precio-merch m-0">$21</p>
+                    </div>
+                    <button class="boton-agregar" type="button"><i class="fa-solid fa-plus"></i> Agregar</button>
+                </article>
+                <article class="tarjeta-merch col" data-line="420">
+                    <div class="marco-merch">
+                        <picture class="merch-frente"><source media="(min-width: 570px)" srcset="assets/imagenes/420/420rug-desktop.png"><img src="assets/imagenes/420/420rug-mobile.png" alt="Alfombra 420"></picture>
+                    </div>
+                    <div class="meta-merch">
+                        <p class="nombre-merch m-0">Alfombra 420</p>
+                        <p class="precio-merch m-0">$28</p>
+                    </div>
+                    <button class="boton-agregar" type="button"><i class="fa-solid fa-plus"></i> Agregar</button>
+                </article>
+                <article class="tarjeta-merch col" data-line="420">
+                    <div class="marco-merch">
+                        <picture class="merch-frente"><source media="(min-width: 570px)" srcset="assets/imagenes/420/420whitesweat-front-desktop.png"><img src="assets/imagenes/420/420whitesweat-front-mobile.png" alt="Buzo Blanco 420"></picture>
+                    <picture class="merch-dorso"><source media="(min-width: 570px)" srcset="assets/imagenes/420/420whitesweat-back-desktop.png"><img src="assets/imagenes/420/420whitesweat-back-mobile.png" alt="Buzo Blanco 420 (dorso)"></picture>
+                    </div>
+                    <div class="meta-merch">
+                        <p class="nombre-merch m-0">Buzo Blanco 420</p>
+                        <p class="precio-merch m-0">$50</p>
+                    </div>
+                    <button class="boton-agregar" type="button"><i class="fa-solid fa-plus"></i> Agregar</button>
+                </article>
+            </div>
+            </div>
+            <div class="tab-pane fade" id="panel-tour" role="tabpanel" aria-labelledby="tab-tour">
+                <div class="grilla-merch row row-cols-2 row-cols-sm-3 row-cols-lg-4 g-3 g-lg-4">
+                <article class="tarjeta-merch col" data-line="tour">
+                    <div class="marco-merch">
+                    <p class="etiqueta-merch etiqueta-masvendido m-0">más vendido</p>
+                        <picture class="merch-frente"><source media="(min-width: 570px)" srcset="assets/imagenes/tour/blackhoodie-1-desktop.png"><img src="assets/imagenes/tour/blackhoodie-1-mobile.png" alt="Buzo Negro Tour"></picture>
+                    <picture class="merch-dorso"><source media="(min-width: 570px)" srcset="assets/imagenes/tour/blackhoodie-2-desktop.png"><img src="assets/imagenes/tour/blackhoodie-2-mobile.png" alt="Buzo Negro Tour (dorso)"></picture>
+                    </div>
+                    <div class="meta-merch">
+                        <p class="nombre-merch m-0">Buzo Negro Tour</p>
+                        <p class="precio-merch m-0">$50</p>
+                    </div>
+                    <button class="boton-agregar" type="button"><i class="fa-solid fa-plus"></i> Agregar</button>
+                </article>
+                <article class="tarjeta-merch col" data-line="tour">
+                    <div class="marco-merch">
+                    <p class="etiqueta-merch etiqueta-nuevo m-0">nuevo</p>
+                        <picture class="merch-frente"><source media="(min-width: 570px)" srcset="assets/imagenes/tour/bluehat-1-desktop.png"><img src="assets/imagenes/tour/bluehat-1-mobile.png" alt="Gorra Azul Tour"></picture>
+                    <picture class="merch-dorso"><source media="(min-width: 570px)" srcset="assets/imagenes/tour/bluehat-2-desktop.png"><img src="assets/imagenes/tour/bluehat-2-mobile.png" alt="Gorra Azul Tour (dorso)"></picture>
+                    </div>
+                    <div class="meta-merch">
+                        <p class="nombre-merch m-0">Gorra Azul Tour</p>
+                        <p class="precio-merch m-0">$35</p>
+                    </div>
+                    <button class="boton-agregar" type="button"><i class="fa-solid fa-plus"></i> Agregar</button>
+                </article>
+                <article class="tarjeta-merch col" data-line="tour">
+                    <div class="marco-merch">
+                        <picture class="merch-frente"><source media="(min-width: 570px)" srcset="assets/imagenes/tour/cigarrera-desktop.png"><img src="assets/imagenes/tour/cigarrera-mobile.png" alt="Lata Souvenir"></picture>
+                    </div>
+                    <div class="meta-merch">
+                        <p class="nombre-merch m-0">Lata Souvenir</p>
+                        <p class="precio-merch m-0">$12</p>
+                    </div>
+                    <button class="boton-agregar" type="button"><i class="fa-solid fa-plus"></i> Agregar</button>
+                </article>
+                <article class="tarjeta-merch col" data-line="tour">
+                    <div class="marco-merch">
+                        <picture class="merch-frente"><source media="(min-width: 570px)" srcset="assets/imagenes/tour/dogchain-desktop.png"><img src="assets/imagenes/tour/dogchain-mobile.png" alt="Cadena Tour"></picture>
+                    </div>
+                    <div class="meta-merch">
+                        <p class="nombre-merch m-0">Cadena Tour</p>
+                        <p class="precio-merch m-0">$15</p>
+                    </div>
+                    <button class="boton-agregar" type="button"><i class="fa-solid fa-plus"></i> Agregar</button>
+                </article>
+                <article class="tarjeta-merch col" data-line="tour">
+                    <div class="marco-merch">
+                        <picture class="merch-frente"><source media="(min-width: 570px)" srcset="assets/imagenes/tour/greyts-1-desktop.png"><img src="assets/imagenes/tour/greyts-1-mobile.png" alt="Remera Gris Tour"></picture>
+                    <picture class="merch-dorso"><source media="(min-width: 570px)" srcset="assets/imagenes/tour/greyts-2-desktop.png"><img src="assets/imagenes/tour/greyts-2-mobile.png" alt="Remera Gris Tour (dorso)"></picture>
+                    </div>
+                    <div class="meta-merch">
+                        <p class="nombre-merch m-0">Remera Gris Tour</p>
+                        <p class="precio-merch m-0">$35</p>
+                    </div>
+                    <button class="boton-agregar" type="button"><i class="fa-solid fa-plus"></i> Agregar</button>
+                </article>
+                <article class="tarjeta-merch col" data-line="tour">
+                    <div class="marco-merch">
+                        <picture class="merch-frente"><source media="(min-width: 570px)" srcset="assets/imagenes/tour/keychain-desktop.png"><img src="assets/imagenes/tour/keychain-mobile.png" alt="Llavero Tour"></picture>
+                    </div>
+                    <div class="meta-merch">
+                        <p class="nombre-merch m-0">Llavero Tour</p>
+                        <p class="precio-merch m-0">$20</p>
+                    </div>
+                    <button class="boton-agregar" type="button"><i class="fa-solid fa-plus"></i> Agregar</button>
+                </article>
+                <article class="tarjeta-merch col" data-line="tour">
+                    <div class="marco-merch">
+                        <picture class="merch-frente"><source media="(min-width: 570px)" srcset="assets/imagenes/tour/orangets-1-desktop.png"><img src="assets/imagenes/tour/orangets-1-mobile.png" alt="Remera Naranja Tour"></picture>
+                    <picture class="merch-dorso"><source media="(min-width: 570px)" srcset="assets/imagenes/tour/orangets-2-desktop.png"><img src="assets/imagenes/tour/orangets-2-mobile.png" alt="Remera Naranja Tour (dorso)"></picture>
+                    </div>
+                    <div class="meta-merch">
+                        <p class="nombre-merch m-0">Remera Naranja Tour</p>
+                        <p class="precio-merch m-0">$35</p>
+                    </div>
+                    <button class="boton-agregar" type="button"><i class="fa-solid fa-plus"></i> Agregar</button>
+                </article>
+                <article class="tarjeta-merch col" data-line="tour">
+                    <div class="marco-merch">
+                        <picture class="merch-frente"><source media="(min-width: 570px)" srcset="assets/imagenes/tour/poster-desktop.png"><img src="assets/imagenes/tour/poster-mobile.png" alt="Póster Tour"></picture>
+                    </div>
+                    <div class="meta-merch">
+                        <p class="nombre-merch m-0">Póster Tour</p>
+                        <p class="precio-merch m-0">$15</p>
+                    </div>
+                    <button class="boton-agregar" type="button"><i class="fa-solid fa-plus"></i> Agregar</button>
+                </article>
+                <article class="tarjeta-merch col" data-line="tour">
+                    <div class="marco-merch">
+                        <picture class="merch-frente"><source media="(min-width: 570px)" srcset="assets/imagenes/tour/totebag-desktop.png"><img src="assets/imagenes/tour/totebag-mobile.png" alt="Bolso Tour"></picture>
+                    </div>
+                    <div class="meta-merch">
+                        <p class="nombre-merch m-0">Bolso Tour</p>
+                        <p class="precio-merch m-0">$10</p>
+                    </div>
+                    <button class="boton-agregar" type="button"><i class="fa-solid fa-plus"></i> Agregar</button>
+                </article>
+                <article class="tarjeta-merch col" data-line="tour">
+                    <div class="marco-merch">
+                        <picture class="merch-frente"><source media="(min-width: 570px)" srcset="assets/imagenes/tour/whitehoodie-tour-1-desktop.png"><img src="assets/imagenes/tour/whitehoodie-tour-1-mobile.png" alt="Buzo Blanco Tour"></picture>
+                    <picture class="merch-dorso"><source media="(min-width: 570px)" srcset="assets/imagenes/tour/whitehoodie-tour-2-desktop.png"><img src="assets/imagenes/tour/whitehoodie-tour-2-mobile.png" alt="Buzo Blanco Tour (dorso)"></picture>
+                    </div>
+                    <div class="meta-merch">
+                        <p class="nombre-merch m-0">Buzo Blanco Tour</p>
+                        <p class="precio-merch m-0">$50</p>
+                    </div>
+                    <button class="boton-agregar" type="button"><i class="fa-solid fa-plus"></i> Agregar</button>
+                </article>
+                <article class="tarjeta-merch col" data-line="tour">
+                    <div class="marco-merch">
+                        <picture class="merch-frente"><source media="(min-width: 570px)" srcset="assets/imagenes/tour/whitehoodie2-1-desktop.png"><img src="assets/imagenes/tour/whitehoodie2-1-mobile.png" alt="Buzo Blanco Tour"></picture>
+                    <picture class="merch-dorso"><source media="(min-width: 570px)" srcset="assets/imagenes/tour/whitehoodie2-2-desktop.png"><img src="assets/imagenes/tour/whitehoodie2-2-mobile.png" alt="Buzo Blanco Tour (dorso)"></picture>
+                    </div>
+                    <div class="meta-merch">
+                        <p class="nombre-merch m-0">Buzo Blanco Tour</p>
+                        <p class="precio-merch m-0">$50</p>
+                    </div>
+                    <button class="boton-agregar" type="button"><i class="fa-solid fa-plus"></i> Agregar</button>
+                </article>
+                <article class="tarjeta-merch col" data-line="tour">
+                    <div class="marco-merch">
+                        <picture class="merch-frente"><source media="(min-width: 570px)" srcset="assets/imagenes/tour/yellowringer-1-desktop.png"><img src="assets/imagenes/tour/yellowringer-1-mobile.png" alt="Remera Ringer Amarilla Tour"></picture>
+                    <picture class="merch-dorso"><source media="(min-width: 570px)" srcset="assets/imagenes/tour/yellowringer-2-desktop.png"><img src="assets/imagenes/tour/yellowringer-2-mobile.png" alt="Remera Ringer Amarilla Tour (dorso)"></picture>
+                    </div>
+                    <div class="meta-merch">
+                        <p class="nombre-merch m-0">Remera Ringer Amarilla Tour</p>
+                        <p class="precio-merch m-0">$35</p>
+                    </div>
+                    <button class="boton-agregar" type="button"><i class="fa-solid fa-plus"></i> Agregar</button>
+                </article>
+                <article class="tarjeta-merch col" data-line="tour">
+                    <div class="marco-merch">
+                        <picture class="merch-frente"><source media="(min-width: 570px)" srcset="assets/imagenes/tour/yellowts-1-desktop.png"><img src="assets/imagenes/tour/yellowts-1-mobile.png" alt="Remera Amarilla Tour"></picture>
+                    <picture class="merch-dorso"><source media="(min-width: 570px)" srcset="assets/imagenes/tour/yellowts-2-desktop.png"><img src="assets/imagenes/tour/yellowts-2-mobile.png" alt="Remera Amarilla Tour (dorso)"></picture>
+                    </div>
+                    <div class="meta-merch">
+                        <p class="nombre-merch m-0">Remera Amarilla Tour</p>
+                        <p class="precio-merch m-0">$35</p>
+                    </div>
+                    <button class="boton-agregar" type="button"><i class="fa-solid fa-plus"></i> Agregar</button>
+                </article>
+            </div>
+            </div>
+            <div class="tab-pane fade" id="panel-hdigh" role="tabpanel" aria-labelledby="tab-hdigh">
+                <div class="grilla-merch row row-cols-2 row-cols-sm-3 row-cols-lg-4 g-3 g-lg-4">
+                <article class="tarjeta-merch col" data-line="hdigh">
+                    <div class="marco-merch">
+                    <p class="etiqueta-merch etiqueta-nuevo m-0">nuevo</p>
+                        <picture class="merch-frente"><source media="(min-width: 570px)" srcset="assets/imagenes/hdigh/beigehoodie-front-desktop.png"><img src="assets/imagenes/hdigh/beigehoodie-front-mobile.png" alt="Buzo Beige HDIGH"></picture>
+                    <picture class="merch-dorso"><source media="(min-width: 570px)" srcset="assets/imagenes/hdigh/beigehoodie-back-desktop.png"><img src="assets/imagenes/hdigh/beigehoodie-back-mobile.png" alt="Buzo Beige HDIGH (dorso)"></picture>
+                    </div>
+                    <div class="meta-merch">
+                        <p class="nombre-merch m-0">Buzo Beige HDIGH</p>
+                        <p class="precio-merch m-0">$55</p>
+                    </div>
+                    <button class="boton-agregar" type="button"><i class="fa-solid fa-plus"></i> Agregar</button>
+                </article>
+                <article class="tarjeta-merch col" data-line="hdigh">
+                    <div class="marco-merch">
+                        <picture class="merch-frente"><source media="(min-width: 570px)" srcset="assets/imagenes/hdigh/blacksweat-front-desktop.png"><img src="assets/imagenes/hdigh/blacksweat-front-mobile.png" alt="Buzo Negro HDIGH"></picture>
+                    <picture class="merch-dorso"><source media="(min-width: 570px)" srcset="assets/imagenes/hdigh/blacksweat-back-desktop.png"><img src="assets/imagenes/hdigh/blacksweat-back-mobile.png" alt="Buzo Negro HDIGH (dorso)"></picture>
+                    </div>
+                    <div class="meta-merch">
+                        <p class="nombre-merch m-0">Buzo Negro HDIGH</p>
+                        <p class="precio-merch m-0">$30</p>
+                    </div>
+                    <button class="boton-agregar" type="button"><i class="fa-solid fa-plus"></i> Agregar</button>
+                </article>
+                <article class="tarjeta-merch col" data-line="hdigh">
+                    <div class="marco-merch">
+                        <picture class="merch-frente"><source media="(min-width: 570px)" srcset="assets/imagenes/hdigh/blackts1-front-desktop.png"><img src="assets/imagenes/hdigh/blackts1-front-mobile.png" alt="Remera Negra HDIGH"></picture>
+                    <picture class="merch-dorso"><source media="(min-width: 570px)" srcset="assets/imagenes/hdigh/blackts1-back-desktop.png"><img src="assets/imagenes/hdigh/blackts1-back-mobile.png" alt="Remera Negra HDIGH (dorso)"></picture>
+                    </div>
+                    <div class="meta-merch">
+                        <p class="nombre-merch m-0">Remera Negra HDIGH</p>
+                        <p class="precio-merch m-0">$28</p>
+                    </div>
+                    <button class="boton-agregar" type="button"><i class="fa-solid fa-plus"></i> Agregar</button>
+                </article>
+                <article class="tarjeta-merch col" data-line="hdigh">
+                    <div class="marco-merch">
+                        <picture class="merch-frente"><source media="(min-width: 570px)" srcset="assets/imagenes/hdigh/lemonadehoodie-front-desktop.png"><img src="assets/imagenes/hdigh/lemonadehoodie-front-mobile.png" alt="Buzo Lemonade HDIGH"></picture>
+                    <picture class="merch-dorso"><source media="(min-width: 570px)" srcset="assets/imagenes/hdigh/lemonadehoodie-back-desktop.png"><img src="assets/imagenes/hdigh/lemonadehoodie-back-mobile.png" alt="Buzo Lemonade HDIGH (dorso)"></picture>
+                    </div>
+                    <div class="meta-merch">
+                        <p class="nombre-merch m-0">Buzo Lemonade HDIGH</p>
+                        <p class="precio-merch m-0">$70</p>
+                    </div>
+                    <button class="boton-agregar" type="button"><i class="fa-solid fa-plus"></i> Agregar</button>
+                </article>
+                <article class="tarjeta-merch col" data-line="hdigh">
+                    <div class="marco-merch">
+                        <picture class="merch-frente"><source media="(min-width: 570px)" srcset=assets/imagenes/hdigh/lemonadets-front-desktop.png"><img src=assets/imagenes/hdigh/lemonadets-front-mobile.png" alt="Remera Lemonade HDIGH"></picture>
+                    <picture class="merch-dorso"><source media="(min-width: 570px)" srcset=assets/imagenes/hdigh/lemonadets-back-desktop.png"><img src=assets/imagenes/hdigh/lemonadets-back-mobile.png" alt="Remera Lemonade HDIGH (dorso)"></picture>
+                    </div>
+                    <div class="meta-merch">
+                        <p class="nombre-merch m-0">Remera Lemonade HDIGH</p>
+                        <p class="precio-merch m-0">$30</p>
+                    </div>
+                    <button class="boton-agregar" type="button"><i class="fa-solid fa-plus"></i> Agregar</button>
+                </article>
+                <article class="tarjeta-merch col" data-line="hdigh">
+                    <div class="marco-merch">
+                        <picture class="merch-frente"><source media="(min-width: 570px)" srcset=assets/imagenes/hdigh/palaceshoodie-front-desktop.png"><img src=assets/imagenes/hdigh/palaceshoodie-front-mobile.png" alt="Buzo Places HDIGH"></picture>
+                    <picture class="merch-dorso"><source media="(min-width: 570px)" srcset=assets/imagenes/hdigh/palaceshoodie-back-desktop.png"><img src=assets/imagenes/hdigh/palaceshoodie-back-mobile.png" alt="Buzo Places HDIGH (dorso)"></picture>
+                    </div>
+                    <div class="meta-merch">
+                        <p class="nombre-merch m-0">Buzo Places HDIGH</p>
+                        <p class="precio-merch m-0">$80</p>
+                    </div>
+                    <button class="boton-agregar" type="button"><i class="fa-solid fa-plus"></i> Agregar</button>
+                </article>
+                <article class="tarjeta-merch col" data-line="hdigh">
+                    <div class="marco-merch">
+                        <picture class="merch-frente"><source media="(min-width: 570px)" srcset="assets/imagenes/hdigh/pinkts-front-desktop.png"><img src="assets/imagenes/hdigh/pinkts-front-mobile.png" alt="Remera Rosa HDIGH"></picture>
+                    <picture class="merch-dorso"><source media="(min-width: 570px)" srcset="assets/imagenes/hdigh/pinkts-back-desktop.png"><img src="assets/imagenes/hdigh/pinkts-back-mobile.png" alt="Remera Rosa HDIGH (dorso)"></picture>
+                    </div>
+                    <div class="meta-merch">
+                        <p class="nombre-merch m-0">Remera Rosa HDIGH</p>
+                        <p class="precio-merch m-0">$28</p>
+                    </div>
+                    <button class="boton-agregar" type="button"><i class="fa-solid fa-plus"></i> Agregar</button>
+                </article>
+                <article class="tarjeta-merch col" data-line="hdigh">
+                    <div class="marco-merch">
+                        <picture class="merch-frente"><source media="(min-width: 570px)" srcset="assets/imagenes/hdigh/yellowhoodie-front-desktop.png"><img src="assets/imagenes/hdigh/yellowhoodie-front-mobile.png" alt="Buzo Amarillo HDIGH"></picture>
+                    <picture class="merch-dorso"><source media="(min-width: 570px)" srcset="assets/imagenes/hdigh/yellowhoodie-back-desktop.png"><img src="assets/imagenes/hdigh/yellowhoodie-back-mobile.png" alt="Buzo Amarillo HDIGH (dorso)"></picture>
+                    </div>
+                    <div class="meta-merch">
+                        <p class="nombre-merch m-0">Buzo Amarillo HDIGH</p>
+                        <p class="precio-merch m-0">$50</p>
+                    </div>
+                    <button class="boton-agregar" type="button"><i class="fa-solid fa-plus"></i> Agregar</button>
+                </article>
+            </div>
+            </div>
+            <div class="tab-pane fade" id="panel-420" role="tabpanel" aria-labelledby="tab-420">
+                <div class="grilla-merch row row-cols-2 row-cols-sm-3 row-cols-lg-4 g-3 g-lg-4">
+                <article class="tarjeta-merch col" data-line="420">
+                    <div class="marco-merch">
+                    <p class="etiqueta-merch etiqueta-limitado m-0">limitado</p>
+                        <picture class="merch-frente"><source media="(min-width: 570px)" srcset="assets/imagenes/420/420cenicero-desktop.png"><img src="assets/imagenes/420/420cenicero-mobile.png" alt="Bandeja 420"></picture>
+                    </div>
+                    <div class="meta-merch">
+                        <p class="nombre-merch m-0">Bandeja 420</p>
+                        <p class="precio-merch m-0">$28</p>
+                    </div>
+                    <button class="boton-agregar" type="button"><i class="fa-solid fa-plus"></i> Agregar</button>
+                </article>
+                <article class="tarjeta-merch col" data-line="420">
+                    <div class="marco-merch">
+                        <picture class="merch-frente"><source media="(min-width: 570px)" srcset="assets/imagenes/420/420greyhat-front-desktop.png"><img src="assets/imagenes/420/420greyhat-front-mobile.png" alt="Gorra Gris 420"></picture>
+                    <picture class="merch-dorso"><source media="(min-width: 570px)" srcset="assets/imagenes/420/420greyhat-back-desktop.png"><img src="assets/imagenes/420/420greyhat-back-mobile.png" alt="Gorra Gris 420 (dorso)"></picture>
+                    </div>
+                    <div class="meta-merch">
+                        <p class="nombre-merch m-0">Gorra Gris 420</p>
+                        <p class="precio-merch m-0">$28</p>
+                    </div>
+                    <button class="boton-agregar" type="button"><i class="fa-solid fa-plus"></i> Agregar</button>
+                </article>
+                <article class="tarjeta-merch col" data-line="420">
+                    <div class="marco-merch">
+                        <picture class="merch-frente"><source media="(min-width: 570px)" srcset="assets/imagenes/420/420hoodielb-front-desktop.png"><img src="assets/imagenes/420/420hoodielb-front-mobile.png" alt="Buzo Celeste 420"></picture>
+                    <picture class="merch-dorso"><source media="(min-width: 570px)" srcset="assets/imagenes/420/420hoodielb-back-desktop.png"><img src="assets/imagenes/420/420hoodielb-back-mobile.png" alt="Buzo Celeste 420 (dorso)"></picture>
+                    </div>
+                    <div class="meta-merch">
+                        <p class="nombre-merch m-0">Buzo Celeste 420</p>
+                        <p class="precio-merch m-0">$65</p>
+                    </div>
+                    <button class="boton-agregar" type="button"><i class="fa-solid fa-plus"></i> Agregar</button>
+                </article>
+                <article class="tarjeta-merch col" data-line="420">
+                    <div class="marco-merch">
+                        <picture class="merch-frente"><source media="(min-width: 570px)" srcset=assets/imagenes/420/420orangeringer-front-desktop.png"><img src=assets/imagenes/420/420orangeringer-front-mobile.png" alt="Remera Ringer Naranja 420"></picture>
+                    <picture class="merch-dorso"><source media="(min-width: 570px)" srcset=assets/imagenes/420/420orangeringer-back-desktop.png"><img src=assets/imagenes/420/420orangeringer-back-mobile.png" alt="Remera Ringer Naranja 420 (dorso)"></picture>
+                    </div>
+                    <div class="meta-merch">
+                        <p class="nombre-merch m-0">Remera Ringer Naranja 420</p>
+                        <p class="precio-merch m-0">$35</p>
+                    </div>
+                    <button class="boton-agregar" type="button"><i class="fa-solid fa-plus"></i> Agregar</button>
+                </article>
+                <article class="tarjeta-merch col" data-line="420">
+                    <div class="marco-merch">
+                        <picture class="merch-frente"><source media="(min-width: 570px)" srcset=assets/imagenes/420/420poster-desktop.png"><img src=assets/imagenes/420/420poster-mobile.png" alt="Póster 420"></picture>
+                    </div>
+                    <div class="meta-merch">
+                        <p class="nombre-merch m-0">Póster 420</p>
+                        <p class="precio-merch m-0">$21</p>
+                    </div>
+                    <button class="boton-agregar" type="button"><i class="fa-solid fa-plus"></i> Agregar</button>
+                </article>
+                <article class="tarjeta-merch col" data-line="420">
+                    <div class="marco-merch">
+                        <picture class="merch-frente"><source media="(min-width: 570px)" srcset="assets/imagenes/420/420rug-desktop.png"><img src="assets/imagenes/420/420rug-mobile.png" alt="Alfombra 420"></picture>
+                    </div>
+                    <div class="meta-merch">
+                        <p class="nombre-merch m-0">Alfombra 420</p>
+                        <p class="precio-merch m-0">$28</p>
+                    </div>
+                    <button class="boton-agregar" type="button"><i class="fa-solid fa-plus"></i> Agregar</button>
+                </article>
+                <article class="tarjeta-merch col" data-line="420">
+                    <div class="marco-merch">
+                        <picture class="merch-frente"><source media="(min-width: 570px)" srcset="assets/imagenes/420/420whitesweat-front-desktop.png"><img src="assets/imagenes/420/420whitesweat-front-mobile.png" alt="Buzo Blanco 420"></picture>
+                    <picture class="merch-dorso"><source media="(min-width: 570px)" srcset="assets/imagenes/420/420whitesweat-back-desktop.png"><img src="assets/imagenes/420/420whitesweat-back-mobile.png" alt="Buzo Blanco 420 (dorso)"></picture>
+                    </div>
+                    <div class="meta-merch">
+                        <p class="nombre-merch m-0">Buzo Blanco 420</p>
+                        <p class="precio-merch m-0">$50</p>
+                    </div>
+                    <button class="boton-agregar" type="button"><i class="fa-solid fa-plus"></i> Agregar</button>
+                </article>
+            </div>
+            </div>
         </div>
     </section>
 
-    <!-- FOOTER -->
-    <footer class="site-footer bg-black text-white py-5">
+    <!-- PIE DE PÁGINA -->
+    <footer class="pie-pagina bg-black text-white py-5">
         <div class="container d-flex flex-column align-items-center gap-4">
-            <div class="footer-vector mb-2">
-                <img src="./assets/imagenes/walking-drawing.svg" alt="Walking silhouette"
-                    class="footer-vector-img w-100 h-100 object-fit-contain">
-            </div>
-            <p class="copyright-text m-0 text-uppercase fw-bold text-center">&copy; 2026 - Louis Tomlinson - All Rights
-                Reserved</p>
-            <p class="policy m-0 text-center text-secondary">PRIVACY POLICY | TERMS OF USE | DO NOT SELL MY INFORMATION
-                | COOKIES POLICY</p>
+            <figure class="vector-pie mb-2 m-0">
+                <img src="assets/imagenes/walking-drawing.svg" alt="Silueta caminando"
+                    class="img-vector-pie w-100 h-100 object-fit-contain">
+            </figure>
+            <p class="texto-derechos m-0 text-uppercase fw-bold text-center">&copy; 2026 - Louis Tomlinson - Todos los derechos reservados</p>
+            <p class="politicas m-0 text-center text-secondary">POLÍTICA DE PRIVACIDAD | TÉRMINOS DE USO | NO VENDER MI INFORMACIÓN | POLÍTICA DE COOKIES</p>
         </div>
     </footer>
 
-    <button id="backToTop" class="back-to-top" type="button" aria-label="Volver al inicio">&uarr;</button>
+    <a href="#inicio" class="volver-arriba" aria-label="Volver al inicio">&uarr;</a>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
-        crossorigin="anonymous"></script>
-    <script src="app.js"></script>
-    <script src="merch.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
 </body>
 
 </html>
